@@ -1,0 +1,15 @@
+{
+  "name": "personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilingual (kk/ru/en) personal website of Abdrakhman Yeskendir — KBTU Software Engineering TSIS #01",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:release": "node scripts/build.mjs --strict",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node tests/site.test.mjs",
+    "test:live": "node tests/site.test.mjs --base"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "lang": "en",
+  "langName": "English",
+  "ogLocale": "en_US",
+  "ui": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "nav": "Main navigation",
+    "langLabel": "Language",
+    "footer": "Built by Abdrakhman Yeskendir as a Software Engineering project at KBTU. No analytics, no trackers.",
+    "updated": "Last updated",
+    "privacyLink": "Privacy",
+    "external": "opens in a new tab",
+    "backHome": "Back to home"
+  },
+  "person": {
+    "name": "Abdrakhman Yeskendir",
+    "tagline": "Software engineering student at KBTU, Almaty"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "learning": "Learning",
+    "projects": "Projects",
+    "life": "Beyond class",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "home": {
+      "title": "Abdrakhman Yeskendir — student at KBTU",
+      "description": "Personal website of Abdrakhman Yeskendir, a student at Kazakh-British Technical University: education, projects, interests and plans.",
+      "h1": "Hi, I'm Yeskendir.",
+      "intro": [
+        "I study at Kazakh-British Technical University (KBTU) in Almaty. TODO: one sentence about your major and year.",
+        "I like building small, well-tested software: console systems in Java, web back ends in Python and Django, and front ends in React and TypeScript.",
+        "This site is available in Kazakh, Russian and English. Use the language switcher at the top of every page."
+      ],
+      "cardsTitle": "On this site",
+      "cards": {
+        "education": "Where I study and what I studied before.",
+        "learning": "Courses I have completed and what each one taught me.",
+        "projects": "Things I have built, with links to the code.",
+        "life": "Hobbies, achievements and activities outside class.",
+        "plans": "What I want to learn and do next.",
+        "contact": "How to reach me, and what this site does with your data."
+      }
+    },
+    "education": {
+      "title": "Education — Abdrakhman Yeskendir",
+      "description": "Education of Abdrakhman Yeskendir: Kazakh-British Technical University and previous school.",
+      "h1": "Education",
+      "items": [
+        {
+          "period": "2024 — now",
+          "place": "Kazakh-British Technical University (KBTU), Almaty",
+          "role": "TODO: major / faculty",
+          "text": "TODO: one or two sentences about the programme and your year."
+        },
+        {
+          "period": "TODO: years",
+          "place": "TODO: high school (name or city)",
+          "role": "Secondary education",
+          "text": "TODO: one sentence about the school, for example a specialisation."
+        }
+      ]
+    },
+    "learning": {
+      "title": "Learning portfolio — Abdrakhman Yeskendir",
+      "description": "Completed university courses of Abdrakhman Yeskendir with short descriptions of what each course covered.",
+      "h1": "Learning portfolio",
+      "lead": "Selected completed courses and the practical work I did in each one. Grades are intentionally not published.",
+      "items": [
+        {
+          "name": "Programming Principles 2",
+          "text": "Python practice: data structures, files, regular expressions and small games, done in weekly practice tasks and an individual project."
+        },
+        {
+          "name": "Object-Oriented Programming",
+          "text": "Java and OOP design: classes, inheritance, interfaces, custom exceptions and serialization, applied in a team university information system."
+        },
+        {
+          "name": "Databases",
+          "text": "Relational modelling and SQL: ER diagrams, DDL, constraints, queries and laboratory work in PostgreSQL."
+        },
+        {
+          "name": "Web Development",
+          "text": "Front end and back end of web applications: HTML, CSS, JavaScript, Angular and a Django REST API for an online shop."
+        },
+        {
+          "name": "Applied Cryptography",
+          "text": "Classical and modern cryptographic primitives and how to use them safely in software."
+        },
+        {
+          "name": "Software Engineering",
+          "text": "Requirements, UML design, testing, code review, Git workflow and AI-assisted development on the Smart Campus project (in progress)."
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects — Abdrakhman Yeskendir",
+      "description": "Software projects by Abdrakhman Yeskendir: Java university information system, Smart Campus room checker, online shop API and this website.",
+      "h1": "Projects",
+      "lead": "Course and personal projects. All data in them is fictional.",
+      "codeLink": "Source code",
+      "items": [
+        {
+          "name": "Research university information system",
+          "tech": "Java · OOP · team of 3",
+          "text": "A console application that models students, teachers, managers, an admin and a research module with papers and projects. Built as the OOP final team project.",
+          "url": "https://github.com/AbdrakhmanYeskendir/research-university-system"
+        },
+        {
+          "name": "Smart Campus room availability checker",
+          "tech": "React · TypeScript · Vitest",
+          "text": "A web app that checks whether a campus room is free for a time slot. Developed across several Software Engineering assignments with tests, code review and pull requests.",
+          "url": "https://github.com/AbdrakhmanYeskendir/smart-campus-team"
+        },
+        {
+          "name": "Online shop API",
+          "tech": "Python · Django REST",
+          "text": "A REST back end for an online shop, built in the Web Development course labs.",
+          "url": "https://github.com/AbdrakhmanYeskendir/Web-Dev"
+        },
+        {
+          "name": "This website",
+          "tech": "HTML · CSS · JavaScript · Node build script",
+          "text": "A static three-language site generated from JSON content, tested with Playwright and hosted on InfinityFree.",
+          "url": "https://github.com/AbdrakhmanYeskendir/personal-website"
+        }
+      ]
+    },
+    "life": {
+      "title": "Beyond class — Abdrakhman Yeskendir",
+      "description": "Hobbies, achievements and extracurricular activities of Abdrakhman Yeskendir.",
+      "h1": "Beyond class",
+      "hobbiesTitle": "Hobbies and interests",
+      "hobbies": [
+        "Backend development: I keep a learning log about HTTP and APIs.",
+        "TODO: hobby 2",
+        "TODO: hobby 3"
+      ],
+      "achievementsTitle": "Achievements",
+      "achievements": [
+        "TODO: achievement 1",
+        "TODO: achievement 2"
+      ],
+      "activitiesTitle": "Extracurricular activities",
+      "activities": [
+        "TODO: activity 1"
+      ]
+    },
+    "plans": {
+      "title": "Plans — Abdrakhman Yeskendir",
+      "description": "Future study and career plans of Abdrakhman Yeskendir.",
+      "h1": "Plans",
+      "items": [
+        {
+          "when": "Next year",
+          "text": "TODO: short-term plan"
+        },
+        {
+          "when": "After graduation",
+          "text": "TODO: long-term plan"
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact — Abdrakhman Yeskendir",
+      "description": "How to contact Abdrakhman Yeskendir and the privacy statement of this website.",
+      "h1": "Contact",
+      "lead": "The easiest way to reach me is through GitHub or the form below. The form does not send anything to a server: it opens your own email app with the message filled in.",
+      "linksTitle": "Professional links",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AbdrakhmanYeskendir"
+        }
+      ],
+      "formTitle": "Write a message",
+      "form": {
+        "name": "Your name",
+        "email": "Your email",
+        "message": "Message",
+        "submit": "Open in my email app",
+        "required": "required",
+        "errName": "Please enter your name (2–80 characters).",
+        "errEmail": "Please enter a valid email address, for example name@example.com.",
+        "errMessage": "Please write a message of 10–1000 characters.",
+        "errSummary": "Please correct the highlighted fields.",
+        "ok": "Your email app should open now. If it does not, write to the address below.",
+        "subject": "Message from your website"
+      },
+      "privacyTitle": "Privacy statement",
+      "privacy": [
+        "This website does not use analytics or third-party scripts. It stores only your language choice in your own browser (localStorage).",
+        "The contact form is processed only in your browser and is never sent to or stored on the server.",
+        "I publish only information I am comfortable sharing. Grades, documents, my student ID, phone number and home address are intentionally not published.",
+        "The free hosting provider (InfinityFree) may keep standard server access logs and sets one technical security cookie to block bots. This site itself sets no cookies."
+      ],
+      "email": "TODO: public email",
+      "emailLabel": "Email"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Choose a language to go to the home page."
+  }
+}
