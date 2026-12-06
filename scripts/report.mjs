@@ -164,7 +164,7 @@ How to test quickly:
 Known limitations:
   - InfinityFree serves a short JavaScript anti-bot check and sets its own "__test" cookie; simple tools like curl may see that page instead of the site. The site itself sets no cookies.
   - The contact form uses mailto: (no server mail on the free plan), so a mail app is needed; the address is also shown as text.
-  - Automated tests run in Chromium only; Firefox/Safari were checked manually.
+  - Tested in Chromium and Chrome (Android, PC) only; Firefox/Safari not checked.
   - Free plan limits (daily hits, possible suspension of inactive accounts); the site can be re-deployed from the repository.
 `);
 console.log(`Wrote 01_Report.pdf, 03_AI_Evidence.pdf, 04_Demo.txt to ${OUT}`);

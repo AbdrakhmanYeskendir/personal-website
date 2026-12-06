@@ -45,14 +45,14 @@ Evidence: `docs/evidence/test-run-1_before-fixes.txt` (11 pass / 5 fail), `test-
 | T17 | Deployment | HTTPS and HTTP→HTTPS redirect (live only) |
 | T18 | Security unit | `esc()` escapes HTML; `safeUrl()` rejects `javascript:`, `http:`, `data:` and quote injection |
 
-## 4.3 Manual tests (with another person)
+## 4.3 Manual tests (with another person, 06.12.2026, live site)
 | ID | Test | Tester | Device / browser | Expected | Result |
 |---|---|---|---|---|---|
-| M-01 | First impression: "Who is this and what does he study?" in 30 s | ________ | ________ | Answers correctly | ________ |
-| M-02 | Read Education and Beyond class in Kazakh; report any unnatural phrase | ________ | ________ | No errors / list of fixes | ________ |
-| M-03 | On a real phone: switch ru → kk → en on Projects, open Menu, open a GitHub link | ________ | ________ | Same page each time, menu works | ________ |
-| M-04 | Submit the form empty, then with valid data | ________ | ________ | Errors in the page language; mail app opens | ________ |
-| M-05 | Browser compatibility: open the live site in Firefox or Safari | ________ | ________ | Same layout, fonts and letters | ________ |
+| M-01 | First impression: "Who is this and what does he study?" in 30 s | Aitmyrza Nurbergen | Android, Chrome | Answers correctly | Pass |
+| M-02 | Read Education and Beyond class in Kazakh; report any unnatural phrase | Abdrakhman Yeskendir (native Kazakh speaker) | PC, Chrome | No errors / list of fixes | Pass, no changes needed |
+| M-03 | On a real phone: switch ru → kk → en on Projects, open Menu, open a GitHub link | Aitmyrza Nurbergen | Android, Chrome | Same page each time, menu works | Pass |
+| M-04 | Submit the form empty, then with valid data | Aitmyrza Nurbergen | Android, Chrome | Errors in the page language; mail app opens | Pass |
+| M-05 | Browser compatibility: open the live site in Firefox or Safari | — | — | Same layout, fonts and letters | Not done: only Chrome was available on 06.12; recorded as a limitation |
 
 ## 4.4 Deployed-site checks
 Done on 06.12.2026 at https://yeskendir.free.nf (see `06_deployment.md` 6.3 and `docs/evidence/test-run-live.txt`): HTTPS and HTTP→HTTPS redirect, 21/21 pages and all assets, security headers, Kazakh letters, 375 px layout and menu, 404 status, form errors, no third-party requests. The checks were run in a real browser on the student's computer, because the cloud test runner could not reach the host.
