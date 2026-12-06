@@ -72,7 +72,7 @@ const cover = `<h1 class="title">TSIS #01 — Vibe-Coded Personal Website</h1>
 <tr><td>Public URL</td><td>${SITE}</td></tr>
 <tr><td>Repository</td><td>${REPO}</td></tr>
 <tr><td>Release / final commit</td><td>${TAG} / ${COMMIT}</td></tr>
-<tr><td>Hosting</td><td>InfinityFree, free subdomain, free SSL (nothing purchased)</td></tr>
+<tr><td>Hosting</td><td>InfinityFree, free subdomain, system-wide SSL (nothing purchased)</td></tr>
 </table>
 
 **Contents.** 1 Requirements and Agile plan (T1) · 2 Content, privacy and ethics (T2) · 3 Software design (T3) · 4 Testing, security and quality (T6) · 5 AI-assisted workflow (T4, T7) · 6 Deployment and launch (T8) · 7 Reflection · Appendix A Screenshots · Appendix B Repository and commit history. Full AI prompts and responses: *03_AI_Evidence.pdf*.
@@ -151,7 +151,7 @@ Repository:        ${REPO}
 Release tag:       ${TAG}
 Final commit:      ${COMMIT}
 Platform used:     Claude Code (Anthropic), model Claude Opus 5.5
-Hosting:           InfinityFree, free subdomain, free SSL certificate (nothing purchased)
+Hosting:           InfinityFree, free subdomain, system-wide SSL certificate (nothing purchased)
 
 Pages (each in kk, ru, en): Home, Education, Learning, Projects, Beyond class, Plans, Contact + privacy statement.
 Root "/" chooses the language (remembered choice, then browser language, then three buttons). Unknown URLs show a trilingual 404.
