@@ -12,7 +12,7 @@ const OUT = process.argv[2] || join(ROOT, 'submission');
 mkdirSync(OUT, { recursive: true });
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const sh = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8' }).trim();
+const sh = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const SITE = process.env.SITE_URL || 'https://________ (fill after deployment)';
 const REPO = 'https://github.com/AbdrakhmanYeskendir/personal-website';
