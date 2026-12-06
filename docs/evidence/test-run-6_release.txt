@@ -2,109 +2,109 @@ TAP version 13
 # Subtest: T01 AC-13 every page of every language returns 200 and loads its CSS/JS/images
 ok 1 - T01 AC-13 every page of every language returns 200 and loads its CSS/JS/images
   ---
-  duration_ms: 462.723868
+  duration_ms: 589.997284
   type: 'test'
   ...
 # Subtest: T02 AC-13 no broken internal links (crawl from every page)
 ok 2 - T02 AC-13 no broken internal links (crawl from every page)
   ---
-  duration_ms: 766.480654
+  duration_ms: 769.959281
   type: 'test'
   ...
 # Subtest: T03 AC-02 language switch keeps the same page and sets <html lang>
 ok 3 - T03 AC-02 language switch keeps the same page and sets <html lang>
   ---
-  duration_ms: 891.239584
+  duration_ms: 1007.725536
   type: 'test'
   ...
 # Subtest: T04 AC-03 root page sends the visitor to the remembered or browser language
 ok 4 - T04 AC-03 root page sends the visitor to the remembered or browser language
   ---
-  duration_ms: 241.89268
+  duration_ms: 248.65324
   type: 'test'
   ...
 # Subtest: T05 AC-01/AC-10 every page has a unique title, a description and exactly one h1
 ok 5 - T05 AC-01/AC-10 every page has a unique title, a description and exactly one h1
   ---
-  duration_ms: 745.784515
+  duration_ms: 774.385142
   type: 'test'
   ...
 # Subtest: T06 AC-06 no horizontal scroll at 320, 375, 768 and 1440 px; mobile menu opens and closes
 ok 6 - T06 AC-06 no horizontal scroll at 320, 375, 768 and 1440 px; mobile menu opens and closes
   ---
-  duration_ms: 1740.637335
+  duration_ms: 1914.105871
   type: 'test'
   ...
 # Subtest: T07 AC-07 invalid contact form shows errors in the page language and focuses the first bad field
 ok 7 - T07 AC-07 invalid contact form shows errors in the page language and focuses the first bad field
   ---
-  duration_ms: 2878.85243
+  duration_ms: 2903.718493
   type: 'test'
   ...
 # Subtest: T08 AC-08 valid form makes no network request and builds a mailto link
 ok 8 - T08 AC-08 valid form makes no network request and builds a mailto link
   ---
-  duration_ms: 996.659037
+  duration_ms: 983.937975
   type: 'test'
   ...
 # Subtest: T09 AC-09 axe-core finds no serious or critical accessibility violations (all 21 pages)
 ok 9 - T09 AC-09 axe-core finds no serious or critical accessibility violations (all 21 pages)
   ---
-  duration_ms: 3255.355175
+  duration_ms: 3230.237399
   type: 'test'
   ...
 # Subtest: T10 AC-09 keyboard: skip link is first, focus is visible, images have alt
 ok 10 - T10 AC-09 keyboard: skip link is first, focus is visible, images have alt
   ---
-  duration_ms: 647.254881
+  duration_ms: 683.458661
   type: 'test'
   ...
 # Subtest: T11 AC-05/NFR-05 external links are HTTPS and open safely in a new tab
 ok 11 - T11 AC-05/NFR-05 external links are HTTPS and open safely in a new tab
   ---
-  duration_ms: 206.746644
+  duration_ms: 229.038144
   type: 'test'
   ...
 # Subtest: T12 NFR-08 all three languages have identical structure and no untranslated placeholders
 ok 12 - T12 NFR-08 all three languages have identical structure and no untranslated placeholders
   ---
-  duration_ms: 800.734202
+  duration_ms: 719.38315
   type: 'test'
   ...
 # Subtest: T13 AC-12 unknown URL shows the trilingual 404 page
 ok 13 - T13 AC-12 unknown URL shows the trilingual 404 page
   ---
-  duration_ms: 65.048014
+  duration_ms: 56.65552
   type: 'test'
   ...
 # Subtest: T14 AC-11/NFR-04/NFR-06 no third-party requests, no cookies set by the site, page weight < 100 KB
 ok 14 - T14 AC-11/NFR-04/NFR-06 no third-party requests, no cookies set by the site, page weight < 100 KB
   ---
-  duration_ms: 656.381777
+  duration_ms: 635.416555
   type: 'test'
   ...
 # Subtest: T15 NFR-02 generated HTML is valid (html-validate, recommended rules)
 ok 15 - T15 NFR-02 generated HTML is valid (html-validate, recommended rules)
   ---
-  duration_ms: 388.146964
+  duration_ms: 292.058368
   type: 'test'
   ...
 # Subtest: T16 NFR-03 reduced-motion visitors see all content without animation
 ok 16 - T16 NFR-03 reduced-motion visitors see all content without animation
   ---
-  duration_ms: 90.790258
+  duration_ms: 78.091434
   type: 'test'
   ...
 # Subtest: T17 AC-14 deployed site uses HTTPS and redirects HTTP
 ok 17 - T17 AC-14 deployed site uses HTTPS and redirects HTTP # SKIP
   ---
-  duration_ms: 0.123252
+  duration_ms: 0.310697
   type: 'test'
   ...
 # Subtest: T18 NFR-05 unit: HTML escaping and URL allow-list reject unsafe content
 ok 18 - T18 NFR-05 unit: HTML escaping and URL allow-list reject unsafe content
   ---
-  duration_ms: 0.548348
+  duration_ms: 0.568298
   type: 'test'
   ...
 1..18
@@ -115,4 +115,4 @@ ok 18 - T18 NFR-05 unit: HTML escaping and URL allow-list reject unsafe content
 # cancelled 0
 # skipped 1
 # todo 0
-# duration_ms 15175.803224
+# duration_ms 15461.65059

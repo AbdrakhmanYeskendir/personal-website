@@ -36,6 +36,8 @@ No information or photograph about another person is published. The OOP project 
 | Completed courses (names, descriptions) | Public | Required content |
 | Projects and GitHub profile | Public | Already public; shows skills |
 | Hobbies, achievements, activities, plans | Public | Required content; only what the student agreed to |
+| Work experience (sales, study-abroad consulting, ~8 months, results) | Public, employer name omitted | Shows achievements; the employer is not named at the student's request |
+| State grant (fact only) | Public; grant number omitted | Achievement; the number is a private identifier |
 | Contact email | Public (separate, non-personal address recommended) | Required contact method without exposing private data |
 | Grades, GPA, transcripts | Omitted | Brief forbids grades |
 | Student ID (24B…) | Omitted | Private identifier |
