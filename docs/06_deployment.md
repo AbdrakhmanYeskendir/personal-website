@@ -46,5 +46,5 @@
 2. **Security headers depend on the host.** If InfinityFree ignores `mod_headers` for the account, the CSP and the other headers are missing. The site stays safe because it has no inline scripts and no form backend, but the live header check (6.3) will show it.
 3. **Shared certificate.** HTTPS on a free subdomain uses InfinityFree's system-wide certificate; the student cannot install or renew their own. **DNS delay:** a new subdomain can take up to 72 hours to resolve everywhere.
 4. **Contact form uses `mailto:`.** A visitor without a configured mail app cannot send through the form, so the email address is also shown as text.
-5. **Browser coverage.** Automated tests and the manual tests ran only in Chromium-based browsers (Chrome on Android and PC); Firefox and Safari were not checked (M-05 not done).
+5. **Browser coverage.** Automated tests run in Chromium only; the live site was checked by hand in Chrome (PC, Android), Microsoft Edge and Firefox (M-01…M-05). Safari was not available.
 6. **Free-plan limits.** Daily hit limit and possible suspension of inactive accounts. The source code and the release ZIP stay in GitHub, so the site can be re-deployed elsewhere, for example to GitHub Pages, without code changes.

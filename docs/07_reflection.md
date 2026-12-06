@@ -12,6 +12,6 @@ The second agentic review was the most useful part of the process. A separate re
 
 Privacy was a constant topic. I chose not to publish a photo, my student ID, phone, address or grades, and the site sets no cookies and loads nothing from other servers. The contact form only opens the visitor's own mail app, so no messages are stored anywhere. This limits features, but for a student site the risk of oversharing is bigger than the benefit of a gallery or a login.
 
-There were also limits. The environment had only Chromium, so I had to check Firefox and Safari by hand. Diagram renderers could not be downloaded, so the diagrams were drawn by a script from editable PlantUML and Mermaid sources. The free hosting adds its own anti-bot cookie and needs time to issue an SSL certificate.
+There were also limits. The environment had only Chromium, so I had to check Firefox and Edge by hand. Diagram renderers could not be downloaded, so the diagrams were drawn by a script from editable PlantUML and Mermaid sources. The free hosting adds its own anti-bot cookie and needs time to issue an SSL certificate.
 
 If I did this again, I would start earlier and give the agent my facts in the first prompt. I would also run the independent review before writing the documents, so the documents describe the final design from the start. My main lesson is that AI makes writing code cheap, so requirements, tests, review and honest content become the parts that need the engineer.

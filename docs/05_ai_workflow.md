@@ -51,4 +51,4 @@ Prompt given to the reviewer agent (exact):
   - The first contrast failures were false positives caused by the fade-in animation.
   - The reviewer's F1 fix would not work in this environment, and F6 contradicted a deliberate design choice.
   - AI cannot know the student's school, hobbies or plans, so every personal fact comes from the student, and the release build refuses to run while any `TODO` is left.
-- **Limits of the environment.** Only Chromium was available, so Firefox/Safari are checked manually (M-05). Downloading PlantUML and Mermaid renderers was blocked, so the SVG diagrams were drawn by a script, and the `.puml`/Mermaid sources stay editable.
+- **Limits of the environment.** Only Chromium was available, so Firefox and Edge were checked manually (M-05). Downloading PlantUML and Mermaid renderers was blocked, so the SVG diagrams were drawn by a script, and the `.puml`/Mermaid sources stay editable.
