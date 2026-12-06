@@ -65,8 +65,8 @@ p { margin: 0 0 1em; }
 .brand { font-weight: 700; text-decoration: none; color: var(--text); margin-right: auto; }
 .lang-switch ul, .site-nav ul, .lang-choice { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
 .lang-switch a {
-  display: inline-block; padding: 6px 10px; border-radius: 999px; text-decoration: none;
-  font-size: 0.9rem; color: var(--muted); min-height: 32px;
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  font-size: 0.9rem; color: var(--muted); min-height: 40px; min-width: 40px; justify-content: center;
 }
 .lang-switch a[aria-current="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
 .site-nav ul { padding-bottom: 10px; gap: 2px 14px; }
@@ -130,8 +130,9 @@ input, textarea {
 }
 input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
 .error { color: var(--error); font-size: 0.9rem; margin: 4px 0 0; min-height: 0; }
-.error:empty { display: none; }
-.form-status:empty { display: none; }
+.error:empty { margin: 0; }
+/* F5: live region stays in the accessibility tree; only collapsed visually while empty */
+.form-status:empty { padding: 0; border: 0; }
 .form-status { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin: 0; }
 .form-status.is-error { color: var(--error); border-color: var(--error); }
 .form-status.is-ok { color: var(--ok); border-color: var(--ok); }
@@ -164,4 +165,5 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 
 @media print {
   .site-header, .site-footer, .contact-form { display: none; }
+  .anim .reveal { opacity: 1; transform: none; }
 }

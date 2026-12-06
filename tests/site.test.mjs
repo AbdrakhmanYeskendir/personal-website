@@ -12,7 +12,13 @@ import { start } from '../scripts/serve.mjs';
 import { esc, safeUrl } from '../scripts/lib.mjs';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  console.error('Playwright is not installed. Run: npm i -D playwright && npx playwright install chromium');
+  process.exit(1);
+}
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const LANGS = ['kk', 'ru', 'en'];

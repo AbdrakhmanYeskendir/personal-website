@@ -1,7 +1,7 @@
 # 4. Testing, security and quality (T6)
 
 Command: `npm test` (build + 18 automated tests: Node test runner, Playwright Chromium, axe-core 4.10, html-validate 9.4). Live: `BASE_URL=https://<subdomain> RELEASE=1 node --test tests/site.test.mjs`.
-Evidence: `docs/evidence/test-run-1_before-fixes.txt` (11 pass / 5 fail), `test-run-2_after-fixes.txt` (16 pass), `test-run-3_after-review.txt` (17 pass, 1 live-only skipped), `test-run-4_release.txt`, `test-run-live.txt`.
+Evidence: `docs/evidence/test-run-1_before-fixes.txt` (11 pass / 5 fail), `test-run-2_after-fixes.txt` (16 pass), `test-run-3_after-review.txt` (17 pass, 1 live-only skipped), `test-run-4_deps-upgraded.txt`, `test-run-5_review-round-2.txt` (17 pass, 1 live-only skipped), `test-run-6_release.txt`, `test-run-live.txt`.
 
 ## 4.1 Requirements traceability
 | AC | Requirement | Test(s) | Result (local) | Result (deployed) |
@@ -66,6 +66,14 @@ Filled after upload (see `06_deployment.md`): HTTPS padlock, HTTP→HTTPS redire
 | D-04 | T09 (run 1) | axe reported low contrast on elements in the middle of the fade-in | Test measures final state (reduced motion); real colours pass AA | T09 |
 | D-05 | Agentic review R-04 | With no email configured, the form said "your mail app should open" although nothing happened | Form hidden until an email is set; release test requires it | T07/T08 + RELEASE |
 | D-06 | Agentic review R-05 | `mailto:` address was percent-encoded (`%40`), which some mail apps do not decode | Address left unencoded, subject/body still encoded | Manual M-04 |
+| D-07 | Review 2, F2 | Without JS the form would submit a GET with name/email/message in the URL | Form section `hidden` in HTML, shown by `main.js` only | T07/T08 (run 5) |
+| D-08 | Review 2, F3 | Language buttons ~36 px tall, below the 40 px touch target (NFR-01) | `min-height: 40px`, inline-flex centring | T06, visual check |
+| D-09 | Review 2, F4 | Printing with JS on left blank gaps for not-yet-revealed cards | Print rule resets `.anim .reveal` | Manual print preview |
+| D-10 | Review 2, F5 | Live regions were `display:none` while empty, so screen readers might not announce errors | One `role=status` region kept rendered and visually collapsed; field errors linked by `aria-describedby` | T07, T09 |
+| D-11 | Review 2, F7 | Root and 404 declared `lang="kk"` with an English title | `lang="en"` plus `lang` spans on Kazakh/Russian text | T15, T09 |
+| D-12 | Review 2, F8 | Email bypassed the URL allow-list | Strict email pattern + `safeUrl('mailto:…')` | T18, build |
+| D-13 | Review 2, F9 | Key check did not look inside arrays, so a missing nested key in one language passed | `keysOf` walks arrays | build, T12 |
+| D-14 | Review 2, F10 | Cached CSS/JS could stay stale for 7 days after an update | `?v=<build date>` on asset URLs; expires rule for `text/javascript` | T01 |
 
 ## 4.6 Security and dependability review
 | Topic | Status |

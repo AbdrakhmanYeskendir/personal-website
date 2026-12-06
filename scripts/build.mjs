@@ -27,7 +27,7 @@ const extLink = (c, url, label) =>
 // ---------- validation ----------
 function keysOf(obj, prefix = '') {
   return Object.entries(obj).flatMap(([k, v]) =>
-    v && typeof v === 'object' && !Array.isArray(v) ? keysOf(v, `${prefix}${k}.`) : [`${prefix}${k}`]
+    v && typeof v === 'object' ? keysOf(v, `${prefix}${k}.`) : [`${prefix}${k}`]
   );
 }
 const enKeys = keysOf(content.en).sort().join('|');
@@ -79,8 +79,8 @@ function layout(lang, page, body) {
     ${alternates}
     <link rel="alternate" hreflang="x-default" href="${SITE_URL}/">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css">
-    <script src="/assets/main.js" defer></script>
+    <link rel="stylesheet" href="/assets/style.css?v=${BUILD_DATE}">
+    <script src="/assets/main.js?v=${BUILD_DATE}" defer></script>
   </head>
   <body data-page="${page}">
     <a class="skip-link" href="#main">${esc(c.ui.skip)}</a>
@@ -172,9 +172,10 @@ ${block(p.activitiesTitle, p.activities)}`;
   contact(c) {
     const p = c.pages.contact;
     const f = p.form;
-    const hasEmail = /@/.test(p.email);
+    // F8: strict pattern + the same URL allow-list as every other link
+    const hasEmail = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(p.email) && safeUrl(`mailto:${p.email}`) !== '#';
     const field = (id, label, input) =>
-      `<div class="field"><label for="${id}">${esc(label)} <span class="req">(${esc(f.required)})</span></label>${input}<p class="error" id="${id}-error" aria-live="polite"></p></div>`;
+      `<div class="field"><label for="${id}">${esc(label)} <span class="req">(${esc(f.required)})</span></label>${input}<p class="error" id="${id}-error"></p></div>`;
     return `<h1>${esc(p.h1)}</h1>
 <p class="lead">${esc(p.lead)}</p>
 <section aria-labelledby="links-title" class="reveal">
@@ -183,7 +184,8 @@ ${block(p.activitiesTitle, p.activities)}`;
       hasEmail ? `<li>${esc(p.emailLabel)}: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ''
     }</ul>
 </section>
-${hasEmail ? '' : '<!-- R-04: form hidden until a public email is configured -->'}<section aria-labelledby="form-title" class="reveal"${hasEmail ? '' : ' hidden'}>
+<!-- F2: hidden by default; main.js shows it only when JS runs and data-to is set (R-04) -->
+<section aria-labelledby="form-title" class="reveal" hidden>
   <h2 id="form-title">${esc(p.formTitle)}</h2>
   <form id="contact-form" class="contact-form" novalidate
     data-to="${esc(hasEmail ? p.email : '')}" data-subject="${esc(f.subject)}"
@@ -210,7 +212,7 @@ function rootIndex() {
   ).join('');
   const titles = LANGS.map((l) => `<span lang="${l}">${esc(content[l].person.name)}</span>`).join(' · ');
   return `<!DOCTYPE html>
-<html lang="kk">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -219,8 +221,8 @@ function rootIndex() {
     <link rel="canonical" href="${SITE_URL}/">
     ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/">`).join('\n    ')}
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css">
-    <script src="/assets/main.js" defer></script>
+    <link rel="stylesheet" href="/assets/style.css?v=${BUILD_DATE}">
+    <script src="/assets/main.js?v=${BUILD_DATE}" defer></script>
   </head>
   <body class="chooser" data-page="root">
     <main id="main" class="wrap">
@@ -237,13 +239,13 @@ function notFound() {
     (l) => `<section lang="${l}"><h2>${esc(content[l].notFound.title)}</h2><p>${esc(content[l].notFound.text)}</p><p><a href="/${l}/" hreflang="${l}">${esc(content[l].ui.backHome)}</a></p></section>`
   ).join('\n');
   return `<!DOCTYPE html>
-<html lang="kk">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>404 — ${LANGS.map((l) => esc(content[l].notFound.title)).join(' / ')}</title>
-    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/style.css?v=${BUILD_DATE}">
   </head>
   <body class="chooser">
     <main id="main" class="wrap">

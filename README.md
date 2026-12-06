@@ -8,7 +8,7 @@ Static HTML generated from JSON content, no framework, no runtime dependencies, 
 - Docs: [`docs/`](docs) — requirements, privacy, design + UML, testing + traceability, AI workflow, deployment
 
 ## Requirements
-Node.js 20+ (no runtime packages). Tests need Playwright with Chromium (`npx playwright install chromium` if not present).
+Node.js 20+ (no runtime packages). Tests need Playwright with Chromium. It is not in `devDependencies` because the course machine already has it globally; on a new machine run `npm i -D playwright && npx playwright install chromium` (the test file prints this hint if Playwright is missing).
 
 ## Commands
 | Command | What it does |

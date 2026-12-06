@@ -64,6 +64,9 @@
   // Contact form: validate in the browser and open the visitor's mail app (FR-07).
   var form = document.getElementById('contact-form');
   if (!form) return;
+  // F2: the section is hidden in HTML, so without JS no GET with personal data in the URL is possible.
+  // R-04: it is shown only when a public email address is configured.
+  if (form.dataset.to) form.closest('section').hidden = false;
   var status = form.querySelector('.form-status');
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var rules = [

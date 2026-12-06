@@ -28,7 +28,7 @@
 |---|---|
 | FR-01 | The home page shows the name, a short introduction and a clear language selector. |
 | FR-02 | Every page has the same main navigation to all 7 pages and marks the current page. |
-| FR-03 | Every page has a language switcher that opens the same page in Kazakh, Russian or English; the choice is remembered and used by the root page. |
+| FR-03 | Every page has a language switcher that opens the same page in Kazakh, Russian or English; the last language the visitor viewed is remembered in the browser and used by the root page (decision after review F6). |
 | FR-04 | The Education page shows KBTU, the major and the previous high school. |
 | FR-05 | The Learning page lists completed subjects with accurate descriptions. |
 | FR-06 | The Beyond class page lists hobbies, achievements and extracurricular activities. |
@@ -71,15 +71,15 @@
 | B-04 | Language switcher, root chooser, remembered language | FR-03, AC-02/03 | Must | 1 |
 | B-05 | Responsive layout, mobile menu, reduced motion | NFR-01/03 | Must | 1 |
 | B-06 | Contact form with trilingual validation (mailto) | FR-07, AC-07/08 | Must | 1 |
-| B-07 | Automated tests (17) + traceability | T6 | Must | 2 |
+| B-07 | Automated tests (18) + traceability | T6 | Must | 2 |
 | B-08 | Fix defects from tests and agentic review | T6, T7 | Must | 2 |
 | B-09 | Real personal content from the student, translation review | T2, T5 | Must | 2 |
 | B-10 | .htaccess (HTTPS, headers, 404), deploy to InfinityFree, live tests | T8 | Must | 2 |
 | B-11 | Photo gallery behind login | — | Won't (this release) | — |
 | B-12 | Additional language (e.g. Turkish) | — | Could | later |
 
-**Iteration 1 (06.12, 18:15–19:00):** B-01…B-06 → first usable version (commit `41f1cdd`).
-**Iteration 2 (06.12, 19:00–…):** B-07…B-10 → tests, fixes, review, real content, release.
+**Iteration 1 (06.12, 18:13–18:20 local time):** B-01…B-06 → first usable version (commit `41f1cdd`).
+**Iteration 2 (06.12, from 18:20 local time):** B-07…B-10 → tests, fixes, review, real content, release.
 
 ## 1.6 Supervision checkpoints — what changed
 | Checkpoint | Evidence | Change after review |
@@ -87,7 +87,7 @@
 | CP-01 Requirements | this document | Login removed from scope (no private content → no need; cosmetic login gets no credit). Grades/ID/phone moved to "omitted". |
 | CP-02 Design | `03_design.md`, UML, wireframes | Chose static pages per language instead of client-side translation (see D-1). |
 | CP-03 Prototype | commit `41f1cdd`, screenshots `v0_*` | Below-the-fold cards were invisible in full-page capture → reveal animation made opt-in and reduced-motion safe. |
-| CP-04 Quality | test runs 1 and 2, review log | Form submit bug D-02 fixed; HTML doctype fixed; review findings applied (see `05_ai_workflow.md`). |
+| CP-04 Quality | test runs 1 and 2, review log | Form submit bug D-02 fixed; HTML doctype fixed; review findings applied; second agentic review (F1–F10): 7 accepted, 2 corrected, 1 rejected (see `05_ai_workflow.md`). |
 | CP-05 Launch | `06_deployment.md`, Demo.txt | Public URL, live tests, limitations recorded. |
 
 Note: the checkpoints were run as self-reviews against the teacher's checkpoint list because the whole TSIS was completed on the deadline day; the teacher's own comments, if received, should be added here.
