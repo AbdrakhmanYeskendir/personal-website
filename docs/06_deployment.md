@@ -13,7 +13,7 @@
 | 3 | Claude Code | `cd dist && zip -r ../personal-website-v1.0.0-dist.zip .` | The ZIP has `index.html`, `.htaccess`, `kk/`, `ru/`, `en/`, `assets/` at its top level |
 | 4 | Claude Code | `git tag -a v1.0.0`, push the tag and `main` to GitHub | Tag visible on GitHub |
 | 5 | Student | InfinityFree, then **Create Account**, then a free subdomain (for example `yeskendir.free.nf`) | The account becomes Active |
-| 6 | Student | Client area, then **Free SSL Certificates**, then request a certificate for the subdomain and wait until it says Active | `https://` opens without a warning |
+| 6 | — | SSL: InfinityFree answered "Free subdomains no longer support custom SSL certificates and are automatically protected by a system-wide certificate", so no certificate request was needed (checked 06.12, 18:49) | `https://` opens without a warning |
 | 7 | Student | **Online File Manager**, then `htdocs/`. Delete the default `index2.html`, upload the ZIP, then **Extract** it into `htdocs/` | `htdocs/index.html` and `htdocs/.htaccess` exist |
 | 8 | Student | Open `https://<subdomain>/` in a browser | The language chooser or a redirect appears |
 | 9 | Claude Code | `BASE_URL=https://<subdomain> RELEASE=1 node --test tests/site.test.mjs` → `test-run-live.txt` | All tests pass on the live site, including T17 (HTTP→HTTPS) |
@@ -44,7 +44,7 @@
 ## 6.5 Known limitations
 1. **InfinityFree anti-bot check.** The free host first serves a small JavaScript check and sets a `__test` cookie. Real browsers pass it without notice, but simple tools such as `curl`, some link previews and some search-engine bots may see the check page instead of the site. The privacy statement mentions this cookie.
 2. **Security headers depend on the host.** If InfinityFree ignores `mod_headers` for the account, the CSP and the other headers are missing. The site stays safe because it has no inline scripts and no form backend, but the live header check (6.3) will show it.
-3. **SSL delay.** The free certificate can take from minutes up to a few hours. Until it is active, the HTTPS redirect makes the site unreachable, so `.htaccess` should be uploaded only after the certificate is ready, or uploaded again then.
+3. **Shared certificate.** HTTPS on a free subdomain uses InfinityFree's system-wide certificate; the student cannot install or renew their own. **DNS delay:** a new subdomain can take up to 72 hours to resolve everywhere.
 4. **Contact form uses `mailto:`.** A visitor without a configured mail app cannot send through the form, so the email address is also shown as text.
 5. **Browser coverage.** Automated tests run only in Chromium; Firefox and Safari are checked by hand (M-05).
 6. **Free-plan limits.** Daily hit limit and possible suspension of inactive accounts. The source code and the release ZIP stay in GitHub, so the site can be re-deployed elsewhere, for example to GitHub Pages, without code changes.
