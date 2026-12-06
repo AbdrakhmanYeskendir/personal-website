@@ -73,6 +73,7 @@ Filled after upload (see `06_deployment.md`): HTTPS padlock, HTTP→HTTPS redire
 | D-11 | Review 2, F7 | Root and 404 declared `lang="kk"` with an English title | `lang="en"` plus `lang` spans on Kazakh/Russian text | T15, T09 |
 | D-12 | Review 2, F8 | Email bypassed the URL allow-list | Strict email pattern + `safeUrl('mailto:…')` | T18, build |
 | D-13 | Review 2, F9 | Key check did not look inside arrays, so a missing nested key in one language passed | `keysOf` walks arrays | build, T12 |
+| D-15 | Screenshot review (report) | Main navigation started at the left edge instead of the content column (`ul` padding reset overrode `.wrap`) | `.site-nav ul.wrap` keeps the column padding | T06, screenshots |
 | D-14 | Review 2, F10 | Cached CSS/JS could stay stale for 7 days after an update | `?v=<build date>` on asset URLs; expires rule for `text/javascript` | T01 |
 
 ## 4.6 Security and dependability review

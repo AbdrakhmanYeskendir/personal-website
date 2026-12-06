@@ -1,0 +1,17 @@
+# 7. Reflection
+
+*Draft written with Claude Code from the project log. The student should read it, change anything that does not match their own experience, and keep it between 400 and 600 words.*
+
+This TSIS was my first project where an AI agent wrote almost all of the code, so I tried to treat it as a software engineering experiment rather than a shortcut. I used Claude Code with the Opus 5.5 model. My first prompt was very short: I attached the brief and asked it to do everything it could and then tell me what was left for me. Within about fifteen minutes it had a working generator, 21 pages in three languages and a first set of documents. This speed was impressive, but it also showed me where the real work in a project is.
+
+The most important decision happened in the first minute. The agent refused to invent my school, hobbies or achievements and asked me six questions instead. It also added a release check: the build fails while any "TODO" placeholder is left. I think this is the right way to use AI for personal content. A model can write fluent text about a person it does not know, and a reader cannot tell which parts are true. Keeping facts and wording separate, with facts only from me, made the site honest and made my review easier, because I only had to check translations and tone.
+
+Testing changed my view of "vibe coding". The first automated run had 11 passing tests and 5 failures. One failure was a real bug that I would never have found by clicking around: the first click on the submit button was lost, because an error message appeared on blur and pushed the button down between mouse down and mouse up. Two other failures were bugs in the tests themselves. So AI-written tests also need review, and a red test does not always mean the product is wrong.
+
+The second agentic review was the most useful part of the process. A separate reviewer agent, which did not write the code, found ten problems. The most serious were that the contact form would put my visitors' data into the URL when JavaScript is off, and that screen readers might not announce form errors. I accepted seven findings, corrected two, and rejected one. I rejected the suggestion to remember only the language chosen with the switcher, because I think "the last language you read" is more natural for my visitors, and I rewrote the requirement to say this clearly. Making these decisions myself, with reasons, felt more like engineering than accepting every suggestion.
+
+Privacy was a constant topic. I chose not to publish a photo, my student ID, phone, address or grades, and the site sets no cookies and loads nothing from other servers. The contact form only opens the visitor's own mail app, so no messages are stored anywhere. This limits features, but for a student site the risk of oversharing is bigger than the benefit of a gallery or a login.
+
+There were also limits. The environment had only Chromium, so I had to check Firefox and Safari by hand. Diagram renderers could not be downloaded, so the diagrams were drawn by a script from editable PlantUML and Mermaid sources. The free hosting adds its own anti-bot cookie and needs time to issue an SSL certificate.
+
+If I did this again, I would start earlier and give the agent my facts in the first prompt. I would also run the independent review before writing the documents, so the documents describe the final design from the start. My main lesson is that AI makes writing code cheap, so requirements, tests, review and honest content become the parts that need the engineer.

@@ -70,6 +70,7 @@ p { margin: 0 0 1em; }
 }
 .lang-switch a[aria-current="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
 .site-nav ul { padding-bottom: 10px; gap: 2px 14px; }
+.site-nav ul.wrap { margin: 0 auto; padding-left: 16px; padding-right: 16px; } /* D-15: align nav with content */
 .site-nav a { display: inline-block; padding: 6px 0; text-decoration: none; color: var(--muted); }
 .site-nav a[aria-current="page"] { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
 .menu-toggle { display: none; }
