@@ -19,7 +19,8 @@ const REPO = 'https://github.com/AbdrakhmanYeskendir/personal-website';
 const COMMIT = sh('git', ['rev-parse', '--short', 'HEAD']);
 const TAG = (() => { try { return sh('git', ['describe', '--tags', '--exact-match']); } catch { return 'v1.0.0 (to be tagged)'; } })();
 const DATE = '06.12.2026';
-const live = existsSync(join(ROOT, 'docs/evidence/screenshots/live_en_home_desktop.png')) ? 'live' : 'local';
+const live = 'local';
+const liveShot = (n, cap) => existsSync(join(ROOT, `docs/evidence/screenshots/live_${n}.png`)) ? img(`docs/evidence/screenshots/live_${n}.png`, cap) : '';
 const fence = (lang, text) => '\n```' + lang + '\n' + text.replace(/```/g, "'''") + '\n```\n';
 const img = (p, cap) => `\n![${cap}](${p}){width=100%}\n`;
 const shot = (n, cap) => img(`docs/evidence/screenshots/${live}_${n}.png`, cap);
@@ -102,7 +103,13 @@ const report = [
   '# 5. AI-assisted workflow (T4, T7)\n' + strip('docs/05_ai_workflow.md'),
   '# 6. Deployment and launch (T8)\n' + strip('docs/06_deployment.md'),
   '# 7. Reflection\n' + strip('docs/07_reflection.md'),
-  `# Appendix A. Screenshots (${live === 'live' ? 'deployed site' : 'local build before personal content'})\n`
+  `# Appendix A. Screenshots of the deployed site (${SITE})\n` + 'Taken in the student\'s browser on 06.12.2026; dark colour scheme because the browser was in dark mode.\n'
+    + liveShot('en_home_desktop', 'L1. English home page, desktop')
+    + liveShot('ru_projects_desktop', 'L2. Russian Projects page, desktop')
+    + liveShot('kk_life_mobile', 'L3. Kazakh Beyond class page, 375 px')
+    + liveShot('kk_menu_mobile', 'L4. Mobile menu open, Kazakh')
+    + liveShot('404_desktop', 'L5. Trilingual 404 page (HTTP 404)')
+    + '\n## Local build (Playwright, light scheme)\n'
     + shot('root_desktop', 'A1. Root language chooser (new visitor, browser language not kk/ru/en)')
     + shot('en_home_desktop', 'A2. English home page, desktop')
     + shot('kk_learning_desktop', 'A3. Kazakh Learning page')
@@ -111,7 +118,7 @@ const report = [
     + shot('kk_home_mobile', 'A6. Kazakh home page, 375 px')
     + shot('ru_menu_mobile', 'A7. Mobile menu open, Russian')
     + shot('404_desktop', 'A8. Trilingual 404 page'),
-  '# Appendix B. Repository and commit history\n' + `Repository: ${REPO}\n\n## Commits\n` + fence('text', gitlog) + '\n## Files\n' + fence('text', tree),
+  '## Live checks\n' + fence('text', read('docs/evidence/test-run-live.txt')) + '\n# Appendix B. Repository and commit history\n' + `Repository: ${REPO}\n\n## Commits\n` + fence('text', gitlog) + '\n## Files\n' + fence('text', tree),
 ].join('\n\n');
 
 const ev = (f) => read(`docs/ai/${f}`);

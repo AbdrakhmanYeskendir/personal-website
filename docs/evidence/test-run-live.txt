@@ -1,0 +1,18 @@
+Live checks of https://yeskendir.free.nf — 06.12.2026, 18:55–19:00 (Asia/Qyzylorda)
+Method: the student's browser (Chromium, Claude desktop app browser pane) driven by Claude Code;
+checks run as JavaScript in the page (same-origin fetch). The cloud test runner could not reach the
+host (network policy of the cloud session), so tests/site.test.mjs was not run against the live site.
+
+T17 HTTPS / redirect   http://yeskendir.free.nf/en/  ->  https://yeskendir.free.nf/en/   PASS
+T01 21 pages           21/21 status 200, correct <html lang>, exactly one h1 each          PASS
+T01 assets             style.css, main.js, avatar.svg, favicon.svg, sitemap.xml, robots.txt 200  PASS
+T13 404                /no-such-page/ -> HTTP 404, trilingual page                         PASS
+NFR-05 headers         CSP "default-src 'self'; ... form-action 'none'; frame-ancestors 'none'",
+                       X-Content-Type-Options nosniff, X-Frame-Options DENY,
+                       Referrer-Policy strict-origin-when-cross-origin                     PASS
+T12/NFR-08 Kazakh      ә ғ қ ң ө ұ ү һ і present and rendered (screenshot live_kk_life_mobile) PASS
+T14 requests           only yeskendir.free.nf resources loaded                             PASS
+T14 cookies            only "__test" (InfinityFree anti-bot cookie); none set by the site  PASS (documented limitation)
+T03 switcher           /ru/contact/ links to /kk/contact/, /ru/contact/, /en/contact/; site-lang=ru stored  PASS
+T07 form               empty submit -> Russian error, focus on cf-name, form visible (email set)  PASS
+T06 mobile 375 px      scrollWidth 375 = viewport; Menu button visible, opens navigation   PASS

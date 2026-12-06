@@ -1,0 +1,11 @@
+- 18:41: the agent confirmed that the site was already built for `yeskendir.free.nf` and gave the SSL steps.
+- 18:49: the agent told the student that no certificate was needed and gave the File Manager steps: leave the host files at the top level alone, delete the default files in `htdocs`, then **Upload & Unzip** the release ZIP into `htdocs`.
+- 18:53–19:00: the cloud runner was refused by its network policy, so the agent checked the live site through the student's browser:
+  - redirect from HTTP to HTTPS;
+  - 21/21 pages, all assets and the 404 status;
+  - security headers;
+  - no third-party requests;
+  - form errors in Russian;
+  - the 375 px layout and the mobile menu.
+- It also took 5 screenshots. The complete log is in `docs/evidence/test-run-live.txt`.
+- Decision: accepted, and documented as a limitation that the Playwright suite was not run against the live host from the cloud.

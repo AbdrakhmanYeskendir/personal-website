@@ -1,0 +1,3 @@
+[18:41] Screenshots: "Your account for yeskendir.free.nf has been created!"
+[18:49] Screenshot of InfinityFree: "Free subdomains no longer support custom SSL certificates and are automatically protected by a system-wide certificate."
+[18:53] Screenshot of File Manager: htdocs contains .htaccess, 404.html, assets, en, index.html, kk, robots.txt, ru, sitemap.xml

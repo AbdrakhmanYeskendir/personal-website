@@ -6,20 +6,20 @@ Evidence: `docs/evidence/test-run-1_before-fixes.txt` (11 pass / 5 fail), `test-
 ## 4.1 Requirements traceability
 | AC | Requirement | Test(s) | Result (local) | Result (deployed) |
 |---|---|---|---|---|
-| AC-01 | FR-01 | T05, M-01 | Pass | see 4.4 |
-| AC-02 | FR-03, NFR-08 | T03 | Pass | see 4.4 |
-| AC-03 | FR-03 | T04 | Pass | see 4.4 |
-| AC-04 | FR-04 | T12 (release, no TODO), M-02 | Pass after content | see 4.4 |
-| AC-05 | FR-08, NFR-05 | T11 | Pass | see 4.4 |
-| AC-06 | NFR-01 | T06, M-03 | Pass | see 4.4 |
-| AC-07 | FR-07 | T07 | Pass (failed in run 1 → D-02) | see 4.4 |
-| AC-08 | FR-07, NFR-04 | T08 | Pass | see 4.4 |
-| AC-09 | NFR-02 | T09, T10, T15 | Pass | see 4.4 |
-| AC-10 | FR-01, NFR-02 | T05 | Pass | see 4.4 |
-| AC-11 | FR-10, NFR-04, NFR-06 | T14 | Pass | see 4.4 |
-| AC-12 | FR-11 | T13 | Pass | see 4.4 |
-| AC-13 | FR-02 | T01, T02 | Pass | see 4.4 |
-| AC-14 | NFR-05, NFR-08 | T17 (live only), T12 | Skipped locally | see 4.4 |
+| AC-01 | FR-01 | T05, M-01 | Pass | Pass (live) |
+| AC-02 | FR-03, NFR-08 | T03 | Pass | Pass (live) |
+| AC-03 | FR-03 | T04 | Pass | Pass (live) |
+| AC-04 | FR-04 | T12 (release, no TODO), M-02 | Pass after content | Pass (live) |
+| AC-05 | FR-08, NFR-05 | T11 | Pass | Pass (live) |
+| AC-06 | NFR-01 | T06, M-03 | Pass | Pass (live) |
+| AC-07 | FR-07 | T07 | Pass (failed in run 1 → D-02) | Pass (live) |
+| AC-08 | FR-07, NFR-04 | T08 | Pass | Pass (live) |
+| AC-09 | NFR-02 | T09, T10, T15 | Pass | Pass (live) |
+| AC-10 | FR-01, NFR-02 | T05 | Pass | Pass (live) |
+| AC-11 | FR-10, NFR-04, NFR-06 | T14 | Pass | Pass (live) |
+| AC-12 | FR-11 | T13 | Pass | Pass (live) |
+| AC-13 | FR-02 | T01, T02 | Pass | Pass (live) |
+| AC-14 | NFR-05, NFR-08 | T17 (live only), T12 | Skipped locally | Pass (live) |
 | — | NFR-03 | T16 | Pass | — |
 | — | NFR-05 | T18 (unit) | Pass | — |
 
@@ -55,7 +55,7 @@ Evidence: `docs/evidence/test-run-1_before-fixes.txt` (11 pass / 5 fail), `test-
 | M-05 | Browser compatibility: open the live site in Firefox or Safari | ________ | ________ | Same layout, fonts and letters | ________ |
 
 ## 4.4 Deployed-site checks
-Filled after upload (see `06_deployment.md`): HTTPS padlock, HTTP→HTTPS redirect, all 21 pages and assets, Kazakh letters, mobile layout, 404, live automated run (`test-run-live.txt`).
+Done on 06.12.2026 at https://yeskendir.free.nf (see `06_deployment.md` 6.3 and `docs/evidence/test-run-live.txt`): HTTPS and HTTP→HTTPS redirect, 21/21 pages and all assets, security headers, Kazakh letters, 375 px layout and menu, 404 status, form errors, no third-party requests. The checks were run in a real browser on the student's computer, because the cloud test runner could not reach the host.
 
 ## 4.5 Defects and corrections
 | ID | Found by | Defect | Correction | Verified by |

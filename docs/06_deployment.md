@@ -24,22 +24,22 @@
 ## 6.3 Live checks (fill after upload)
 | Check | Expected | Result |
 |---|---|---|
-| `https://<subdomain>/` padlock | Valid certificate | ☐ |
-| `http://<subdomain>/en/` | 301 to `https://…/en/` | ☐ |
-| 21 pages + assets | 200, no console errors | ☐ (T01/T02 live) |
-| Kazakh letters ә ғ қ ң ө ұ ү һ і | Rendered correctly | ☐ (T12 + screenshot) |
-| Mobile (real phone) | Menu, no horizontal scroll | ☐ (M-03) |
-| `/does-not-exist` | Trilingual 404 page | ☐ (T13 live) |
-| Security headers | CSP, nosniff, X-Frame-Options present | ☐ (browser DevTools → Network → Headers) |
+| `https://yeskendir.free.nf/` padlock | Valid certificate | ✓ system-wide certificate |
+| `http://yeskendir.free.nf/en/` | Redirect to `https://…/en/` | ✓ |
+| 21 pages + assets | 200 | ✓ 21/21, 8/8 assets |
+| Kazakh letters ә ғ қ ң ө ұ ү һ і | Rendered correctly | ✓ screenshot L3 |
+| Mobile 375 px (emulated) / real phone | Menu, no horizontal scroll | ✓ emulated; real phone: M-03 |
+| `/no-such-page/` | Trilingual 404 page | ✓ HTTP 404 |
+| Security headers | CSP, nosniff, X-Frame-Options present | ✓ all present |
 
 ## 6.4 Launch record
 | Item | Value |
 |---|---|
-| Public URL | `https://________________` |
+| Public URL | `https://yeskendir.free.nf` |
 | Repository | `https://github.com/AbdrakhmanYeskendir/personal-website` |
-| Release tag / final commit | `v1.0.0` / `_______` |
-| Date and time of upload | 06.12.2026 ____ |
-| Live test run | `docs/evidence/test-run-live.txt` |
+| Release tag | `v1.0.0` (final commit in `04_Demo.txt`) |
+| Date and time of upload | 06.12.2026, 18:53 (Asia/Qyzylorda) |
+| Live test run | `docs/evidence/test-run-live.txt` (browser-based; the cloud test runner was blocked from the host) |
 
 ## 6.5 Known limitations
 1. **InfinityFree anti-bot check.** The free host first serves a small JavaScript check and sets a `__test` cookie. Real browsers pass it without notice, but simple tools such as `curl`, some link previews and some search-engine bots may see the check page instead of the site. The privacy statement mentions this cookie.

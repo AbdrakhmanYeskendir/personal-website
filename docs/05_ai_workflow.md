@@ -25,7 +25,7 @@ All times are local (Asia/Qyzylorda, UTC+5). The complete prompts and responses 
 | E5 | 18:22–18:24 | Self-review, round 1 | Agent's own review of the diff against requirements | `esc`/`safeUrl` moved to `lib.mjs` with unit test T18; no false "mail app will open" message (D-05); mailto not percent-encoded (D-06); `lang` spans on the root page | Accepted |
 | E6 | 18:27 | **Agentic review, round 2** (independent reviewer agent) | `/code-review medium` with the prompt in 5.3 | 10 findings F1–F10 (complete JSON in evidence) | **7 accepted, 2 corrected, 1 rejected** (5.3). Commit `4b530ee`, run 5: 17 pass, 1 skipped (live-only). |
 | E7 | 18:35–18:45 | Personal content | Student's answers and portal screenshots (exact text in evidence) | Facts written in kk/ru/en, 0 `TODO`, release build and release tests pass. The grant number, ID, grades and screenshots are not published. | Accepted. Achievements were suggested by the AI from the student's facts and confirmed by the student; the student reviews the Kazakh and Russian wording. |
-| E8 | *student fills* | Deployment | Student's message with the InfinityFree subdomain | Release ZIP, upload steps, live test run T17, screenshots | — |
+| E8 | 18:41–19:00 | Deployment | Student's screenshots of InfinityFree (account, SSL notice, File Manager) | Upload steps, live checks in the student's browser, 5 live screenshots | Accepted. The free subdomain uses a system-wide SSL certificate, and the docs were corrected. |
 
 ## 5.3 Agentic review round 2: accepted, corrected and rejected suggestions
 Prompt given to the reviewer agent (exact):
