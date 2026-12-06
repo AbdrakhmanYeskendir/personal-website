@@ -1,0 +1,80 @@
+# 4. Testing, security and quality (T6)
+
+Command: `npm test` (build + 18 automated tests: Node test runner, Playwright Chromium, axe-core 4.10, html-validate 9.4). Live: `BASE_URL=https://<subdomain> RELEASE=1 node --test tests/site.test.mjs`.
+Evidence: `docs/evidence/test-run-1_before-fixes.txt` (11 pass / 5 fail), `test-run-2_after-fixes.txt` (16 pass), `test-run-3_after-review.txt` (17 pass, 1 live-only skipped), `test-run-4_release.txt`, `test-run-live.txt`.
+
+## 4.1 Requirements traceability
+| AC | Requirement | Test(s) | Result (local) | Result (deployed) |
+|---|---|---|---|---|
+| AC-01 | FR-01 | T05, M-01 | Pass | see 4.4 |
+| AC-02 | FR-03, NFR-08 | T03 | Pass | see 4.4 |
+| AC-03 | FR-03 | T04 | Pass | see 4.4 |
+| AC-04 | FR-04 | T12 (release, no TODO), M-02 | Pass after content | see 4.4 |
+| AC-05 | FR-08, NFR-05 | T11 | Pass | see 4.4 |
+| AC-06 | NFR-01 | T06, M-03 | Pass | see 4.4 |
+| AC-07 | FR-07 | T07 | Pass (failed in run 1 → D-02) | see 4.4 |
+| AC-08 | FR-07, NFR-04 | T08 | Pass | see 4.4 |
+| AC-09 | NFR-02 | T09, T10, T15 | Pass | see 4.4 |
+| AC-10 | FR-01, NFR-02 | T05 | Pass | see 4.4 |
+| AC-11 | FR-10, NFR-04, NFR-06 | T14 | Pass | see 4.4 |
+| AC-12 | FR-11 | T13 | Pass | see 4.4 |
+| AC-13 | FR-02 | T01, T02 | Pass | see 4.4 |
+| AC-14 | NFR-05, NFR-08 | T17 (live only), T12 | Skipped locally | see 4.4 |
+| — | NFR-03 | T16 | Pass | — |
+| — | NFR-05 | T18 (unit) | Pass | — |
+
+## 4.2 Automated tests
+| ID | Area | What is checked |
+|---|---|---|
+| T01 | Navigation / assets | 21 pages return 200; no failed CSS/JS/SVG requests |
+| T02 | Links | Crawl of all internal links from all pages: 0 broken |
+| T03 | Language switching | Switcher on every page points to the same page in the other language; click sets `<html lang>` |
+| T04 | Language memory | Root follows browser language (ru), then remembered choice (en); no-JS fallback shows 3 buttons |
+| T05 | Metadata | Unique titles, description > 40 chars, one `h1` per page |
+| T06 | Responsive | No horizontal scroll at 320/375/768/1440 px on all 21 pages; Menu opens, navigates, Escape closes |
+| T07 | Form errors | Trilingual error texts, summary, focus on first invalid field, `aria-invalid` |
+| T08 | Form privacy | Valid submit sends 0 network requests; input with `<script>` is not injected |
+| T09 | Accessibility | axe-core WCAG 2 A/AA + best practice: 0 serious/critical on 21 pages |
+| T10 | Keyboard | Skip link first, visible focus, all images have `alt` |
+| T11 | External links | HTTPS only, `rel=noopener` |
+| T12 | i18n | Same JSON structure in kk/ru/en, UTF-8, correct `lang`, Kazakh letters present; release mode: no `TODO` |
+| T13 | Error handling | Unknown URL → 404 status and trilingual page |
+| T14 | Privacy / performance | Only first-party requests, no cookies set by the site, contact page < 100 KB, privacy link in every footer |
+| T15 | HTML quality | html-validate recommended rules on all generated HTML |
+| T16 | Motion | With `prefers-reduced-motion` all content is fully visible |
+| T17 | Deployment | HTTPS and HTTP→HTTPS redirect (live only) |
+| T18 | Security unit | `esc()` escapes HTML; `safeUrl()` rejects `javascript:`, `http:`, `data:` and quote injection |
+
+## 4.3 Manual tests (with another person)
+| ID | Test | Tester | Device / browser | Expected | Result |
+|---|---|---|---|---|---|
+| M-01 | First impression: "Who is this and what does he study?" in 30 s | ________ | ________ | Answers correctly | ________ |
+| M-02 | Read Education and Beyond class in Kazakh; report any unnatural phrase | ________ | ________ | No errors / list of fixes | ________ |
+| M-03 | On a real phone: switch ru → kk → en on Projects, open Menu, open a GitHub link | ________ | ________ | Same page each time, menu works | ________ |
+| M-04 | Submit the form empty, then with valid data | ________ | ________ | Errors in the page language; mail app opens | ________ |
+| M-05 | Browser compatibility: open the live site in Firefox or Safari | ________ | ________ | Same layout, fonts and letters | ________ |
+
+## 4.4 Deployed-site checks
+Filled after upload (see `06_deployment.md`): HTTPS padlock, HTTP→HTTPS redirect, all 21 pages and assets, Kazakh letters, mobile layout, 404, live automated run (`test-run-live.txt`).
+
+## 4.5 Defects and corrections
+| ID | Found by | Defect | Correction | Verified by |
+|---|---|---|---|---|
+| D-01 | Screenshot review (CP-03) | Cards below the first screen were invisible in a full-page capture/print because the reveal animation starts at opacity 0 | Animation only after JS confirms motion is allowed; print and reduced-motion show everything | T16 |
+| D-02 | T07 (run 1) | First click on "submit" was lost: an error appearing on blur pushed the button down between mousedown and mouseup | Errors appear on submit and update while typing | T07 (run 2) |
+| D-03 | T15 (run 1) | 46 html-validate errors: lowercase `<!doctype>` | Uppercase `<!DOCTYPE html>` in the generator | T15 |
+| D-04 | T09 (run 1) | axe reported low contrast on elements in the middle of the fade-in | Test measures final state (reduced motion); real colours pass AA | T09 |
+| D-05 | Agentic review R-04 | With no email configured, the form said "your mail app should open" although nothing happened | Form hidden until an email is set; release test requires it | T07/T08 + RELEASE |
+| D-06 | Agentic review R-05 | `mailto:` address was percent-encoded (`%40`), which some mail apps do not decode | Address left unencoded, subject/body still encoded | Manual M-04 |
+
+## 4.6 Security and dependability review
+| Topic | Status |
+|---|---|
+| HTTPS | `.htaccess` redirects HTTP → HTTPS (after the free SSL certificate is active in InfinityFree); T17 checks it live |
+| Security headers | CSP `default-src 'self'`, `form-action 'none'`, `frame-ancestors 'none'`, nosniff, Referrer-Policy, Permissions-Policy |
+| Input validation | Form: length and email checks in the browser; input never written into HTML (`textContent` only); content URLs allow-listed at build time (T18) |
+| Secret handling | No secrets exist in the project; `.env` ignored; hosting/FTP password never committed or shared |
+| Authentication | Not implemented by design (DD-4): no private content, so no login attack surface |
+| Graceful failure | Works without JavaScript (nav open, chooser buttons); trilingual 404; storage errors caught in `main.js` |
+| Dependencies | Zero runtime dependencies; dev tools only (Playwright, axe-core, html-validate); `npm audit` result in `docs/evidence/npm-audit.txt` |
+| Backup | Git history on GitHub + tagged release `v1.0.0` + release ZIP |
