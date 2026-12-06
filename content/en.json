@@ -32,7 +32,7 @@
       "description": "Personal website of Abdrakhman Yeskendir, a student at Kazakh-British Technical University: education, projects, interests and plans.",
       "h1": "Hi, I'm Yeskendir.",
       "intro": [
-        "I study at Kazakh-British Technical University (KBTU) in Almaty. TODO: one sentence about your major and year.",
+        "I study at Kazakh-British Technical University (KBTU) in Almaty. I am a third-year Computing and Software Engineering student at the School of Information Technology and Engineering.",
         "I like building small, well-tested software: console systems in Java, web back ends in Python and Django, and front ends in React and TypeScript.",
         "This site is available in Kazakh, Russian and English. Use the language switcher at the top of every page."
       ],
@@ -54,14 +54,14 @@
         {
           "period": "2024 — now",
           "place": "Kazakh-British Technical University (KBTU), Almaty",
-          "role": "TODO: major / faculty",
-          "text": "TODO: one or two sentences about the programme and your year."
+          "role": "School of Information Technology and Engineering · Computing and Software Engineering (6B06102)",
+          "text": "Third-year bachelor's student. The programme covers programming, algorithms, databases, operating systems, networks and software engineering."
         },
         {
-          "period": "TODO: years",
-          "place": "TODO: high school (name or city)",
+          "period": "Graduated in 2024",
+          "place": "Republican Physics and Mathematics School (RPhMSh), Almaty",
           "role": "Secondary education",
-          "text": "TODO: one sentence about the school, for example a specialisation."
+          "text": "A specialised school with an advanced programme in mathematics and physics."
         }
       ]
     },
@@ -92,8 +92,12 @@
           "text": "Classical and modern cryptographic primitives and how to use them safely in software."
         },
         {
-          "name": "Software Engineering",
-          "text": "Requirements, UML design, testing, code review, Git workflow and AI-assisted development on the Smart Campus project (in progress)."
+          "name": "Algorithms and Data Structures",
+          "text": "Classic data structures and algorithms: complexity analysis, sorting and searching, trees, hash tables and graphs."
+        },
+        {
+          "name": "Operating Systems and Systems Programming",
+          "text": "How an operating system works: processes and threads, synchronisation, memory management and file systems."
         }
       ]
     },
@@ -137,17 +141,19 @@
       "hobbiesTitle": "Hobbies and interests",
       "hobbies": [
         "Backend development: I keep a learning log about HTTP and APIs.",
-        "TODO: hobby 2",
-        "TODO: hobby 3"
+        "Football: I play with friends whenever I can.",
+        "Chess: I play online, my rating is around 1300.",
+        "Sales: I am interested in how products are sold and how people make buying decisions."
       ],
       "achievementsTitle": "Achievements",
       "achievements": [
-        "TODO: achievement 1",
-        "TODO: achievement 2"
+        "State educational grant to study at KBTU (2024).",
+        "Graduated from the Republican Physics and Mathematics School in Almaty (2024)."
       ],
       "activitiesTitle": "Extracurricular activities",
       "activities": [
-        "TODO: activity 1"
+        "Regular amateur football games with friends.",
+        "Self-study of backend development outside the curriculum: HTTP, APIs and Python web frameworks."
       ]
     },
     "plans": {
@@ -157,11 +163,11 @@
       "items": [
         {
           "when": "Next year",
-          "text": "TODO: short-term plan"
+          "text": "Grow as a backend developer with Python and FastAPI: databases, REST APIs and tests, and build portfolio projects."
         },
         {
           "when": "After graduation",
-          "text": "TODO: long-term plan"
+          "text": "Work as a backend developer. I am also considering a master's degree in economics or finance, but I have not decided yet."
         }
       ]
     },
@@ -198,7 +204,7 @@
         "I publish only information I am comfortable sharing. Grades, documents, my student ID, phone number and home address are intentionally not published.",
         "The free hosting provider (InfinityFree) may keep standard server access logs and sets one technical security cookie to block bots. This site itself sets no cookies."
       ],
-      "email": "TODO: public email",
+      "email": "yeskendir.abdrakhman24@gmail.com",
       "emailLabel": "Email"
     }
   },

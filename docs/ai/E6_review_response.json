@@ -1,0 +1,72 @@
+[
+  {
+    "file": "package.json",
+    "line": 14,
+    "summary": "On a clean checkout, `npm test` crashes before running any test. tests/site.test.mjs:15 calls `require('playwright')`, but playwright is not in devDependencies or package-lock.json, and node_modules does not have it. Fix: add `playwright` to devDependencies, lock it, and keep the `npx playwright install chromium` note in the README.",
+    "failure_scenario": "git clone, then npm ci, then npm test. The build passes, then the test file throws `Cannot find module 'playwright'`, so all 18 tests fail. That breaks the AGENTS.md rule that `npm test` must be green before any commit, and NFR-07's automated tests.",
+    "severity": "important"
+  },
+  {
+    "file": "scripts/build.mjs",
+    "line": 188,
+    "summary": "Without JavaScript, the contact form sends the visitor's name, email and message to the server. The `<form>` has no `action`/`method`, so the browser submits a GET to the current URL with every field in the query string. That breaks FR-07 ('does not store or send data to a server'). Where the CSP `form-action 'none'` applies, the submit fails silently instead. Fix: render the form `hidden` and show it from main.js (it is a JS-only feature), or give it a safe no-JS path such as a plain mailto link.",
+    "failure_scenario": "JS disabled (or main.js blocked), visitor fills in the form and presses Submit. The browser requests `/en/contact/?name=...&email=...&message=...`, which lands in the host's access logs and proxies. On a host without mod_headers there is no CSP to block it. With the CSP the button does nothing and shows no message.",
+    "severity": "important"
+  },
+  {
+    "file": "assets/style.css",
+    "line": 69,
+    "summary": "The language-switcher links are smaller than NFR-01's minimum touch target of 40 px. `.lang-switch a` has `min-height: 32px` and 6px vertical padding, so with a 0.9rem font it renders about 36 px tall at every width, including mobile. Fix: set `min-height: 40px` (or 44px) and center the text, e.g. with `display:inline-flex; align-items:center`.",
+    "failure_scenario": "On a 375 px phone, the kk/ru/en pills in the header are about 36 px tall. A touch-target check against NFR-01 ('targets ≥ 40 px') fails, and taps easily hit the wrong language.",
+    "severity": "important"
+  },
+  {
+    "file": "assets/style.css",
+    "line": 159,
+    "summary": "With JS on, printing a page leaves blank gaps for every `.reveal` block that has not been scrolled into view. `.anim .reveal { opacity: 0 }` stays in force in print, and the `@media print` block does not reset it. Full-page screenshots have the same problem (CP-03). Fix: add `.anim .reveal { opacity: 1 !important; transform: none !important; }` to `@media print`.",
+    "failure_scenario": "Open /en/projects/ on a desktop and press Ctrl+P without scrolling. The project cards below the fold have opacity 0, so they are missing from the printout or PDF.",
+    "severity": "important"
+  },
+  {
+    "file": "assets/style.css",
+    "line": 133,
+    "summary": "Screen readers may not announce the form's error and status messages. The `aria-live` containers (`.error` and `.form-status`) are `display:none` while empty (`:empty`), so each one is created in the accessibility tree at the moment its text arrives, and many screen readers do not announce a live region that just appeared. Four polite regions also update at once, so announcements can be dropped or duplicated. Fix: keep the live regions rendered and only visually collapse them, and use a single live region (the status) for the summary.",
+    "failure_scenario": "A NVDA or VoiceOver user submits an empty form. Focus moves to the name field, but 'Please fix the errors' and the field messages may not be read out. That undermines AC-07 and NFR-02.",
+    "severity": "important"
+  },
+  {
+    "file": "assets/main.js",
+    "line": 30,
+    "summary": "The saved language changes every time a page is viewed, not only when the visitor picks one. Line 30 overwrites `site-lang` with the language of whatever page is open, so an explicit choice made with the switcher (FR-03, AC-03) is lost after following any link in another language. It also makes the click handler at lines 10-13 redundant. Fix: store the language only from the `a[data-lang]` click handler and drop the store on page load.",
+    "failure_scenario": "A visitor picks Русский, so `ru` is saved. Later they open a shared link to /en/projects/, and `en` overwrites the saved value. The next visit to / sends them to /en/ instead of their chosen /ru/.",
+    "severity": "important"
+  },
+  {
+    "file": "scripts/build.mjs",
+    "line": 213,
+    "summary": "The root chooser and the 404 page declare `<html lang=\"kk\">` but put English (or mixed-language) text in the `<title>` and meta description. Screen readers will read the English title and description with a Kazakh voice, which breaks NFR-02/NFR-08 ('correct `lang`'). The same happens in notFound() at line 240, where the `<title>` joins all three languages. Fix: use `lang=\"en\"` (or a neutral language) on these pages and keep `lang` spans on text in other languages, or build the title from the declared language only.",
+    "failure_scenario": "A screen reader opens `/`. The page language is kk, but the document title 'Abdrakhman Yeskendir — ...' and the English description are read with Kazakh pronunciation rules.",
+    "severity": "nit"
+  },
+  {
+    "file": "scripts/build.mjs",
+    "line": 183,
+    "summary": "The contact email goes into a `mailto:` link and into `data-to` without the `safeUrl` check that every other content link gets. The only test is `/@/`, so an email value with `?cc=`/`&bcc=`, spaces or other characters reaches the link and the generated mailto without validation. AGENTS.md says 'Links in content must be `https://` or `mailto:` (enforced by `scripts/lib.mjs`)', and this link bypasses that check. Fix: validate the address with a strict pattern, and build the link with `safeUrl('mailto:' + email)`.",
+    "failure_scenario": "content/*.json sets `email` to `me@x.kz?bcc=other@y.com` by mistake. The build passes, and every message from the contact list link and the form is silently BCC'd.",
+    "severity": "nit"
+  },
+  {
+    "file": "scripts/build.mjs",
+    "line": 30,
+    "summary": "The build's same-keys check treats arrays as single values, so translations with different array lengths or different keys on array items pass the build. A missing field then renders as the text 'undefined'. Only test T12 checks array structure, and `npm run build:release` does not run it. Fix: walk into arrays in `keysOf` (e.g. as `items.0.text`), or reuse T12's `shape()` comparison in the build.",
+    "failure_scenario": "kk.json `projects.items[1]` is missing `tech`. `npm run build:release` succeeds, and /kk/projects/ shows `<p class=\"tech\">undefined</p>`.",
+    "severity": "nit"
+  },
+  {
+    "file": "public/.htaccess",
+    "line": 24,
+    "summary": "After a redeploy, returning visitors can get new HTML with old CSS and JS for up to 7 days. `/assets/style.css` and `/assets/main.js` are served with a 7-day Expires header, but their URLs have no version or fingerprint. Also, `ExpiresByType application/javascript` misses JS that Apache serves as `text/javascript`. Fix: add a build hash or `?v=BUILD_DATE` to asset URLs in build.mjs (or shorten the cache time), and add a rule for `text/javascript`.",
+    "failure_scenario": "Deploy a fix to main.js (for example the D-02 form fix). A visitor from yesterday loads the new contact page with the cached old main.js, and the bug is still there for them until the cache expires.",
+    "severity": "nit"
+  }
+]
