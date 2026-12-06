@@ -19,19 +19,8 @@ const content = Object.fromEntries(
 );
 
 // ---------- helpers ----------
-const esc = (s) =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+import { esc, safeUrl } from './lib.mjs';
 const pagePath = (lang, page) => (page === 'home' ? `/${lang}/` : `/${lang}/${page}/`);
-const safeUrl = (u) => {
-  // Only https links and mailto are allowed in content (FR-08 / NFR-05).
-  if (/^https:\/\//.test(u) || /^mailto:/.test(u)) return u;
-  throw new Error(`Unsafe or non-HTTPS URL in content: ${u}`);
-};
 const extLink = (c, url, label) =>
   `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="visually-hidden"> (${esc(c.ui.external)})</span></a>`;
 
@@ -194,7 +183,7 @@ ${block(p.activitiesTitle, p.activities)}`;
       hasEmail ? `<li>${esc(p.emailLabel)}: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ''
     }</ul>
 </section>
-<section aria-labelledby="form-title" class="reveal">
+${hasEmail ? '' : '<!-- R-04: form hidden until a public email is configured -->'}<section aria-labelledby="form-title" class="reveal"${hasEmail ? '' : ' hidden'}>
   <h2 id="form-title">${esc(p.formTitle)}</h2>
   <form id="contact-form" class="contact-form" novalidate
     data-to="${esc(hasEmail ? p.email : '')}" data-subject="${esc(f.subject)}"
@@ -219,7 +208,7 @@ function rootIndex() {
   const links = LANGS.map(
     (l) => `<li><a href="/${l}/" lang="${l}" hreflang="${l}" data-lang="${l}">${esc(content[l].langName)}</a></li>`
   ).join('');
-  const titles = LANGS.map((l) => content[l].person.name).join(' · ');
+  const titles = LANGS.map((l) => `<span lang="${l}">${esc(content[l].person.name)}</span>`).join(' · ');
   return `<!DOCTYPE html>
 <html lang="kk">
   <head>
@@ -236,7 +225,7 @@ function rootIndex() {
   <body class="chooser" data-page="root">
     <main id="main" class="wrap">
       <img class="avatar" src="/assets/avatar.svg" alt="" width="96" height="96">
-      <h1>${esc(titles)}</h1>
+      <h1>${titles}</h1>
       <nav aria-label="Тіл / Язык / Language"><ul class="lang-choice">${links}</ul></nav>
     </main>
   </body>

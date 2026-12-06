@@ -1,0 +1,28 @@
+@startuml sequence-language-switch
+title US-02 / AC-02, AC-03: visitor switches language
+actor Visitor
+participant "Browser" as B
+participant "main.js" as JS
+participant "InfinityFree\n(Apache, static files)" as S
+database "localStorage" as LS
+
+Visitor -> B : open https://<site>/
+B -> S : GET /
+S --> B : index.html (language chooser)
+B -> JS : run (defer)
+JS -> LS : read "site-lang"
+alt language saved
+  JS -> B : location.replace("/<saved>/")
+else browser language is kk / ru / en
+  JS -> B : location.replace("/<browser-lang>/")
+else unknown language or JS disabled
+  B --> Visitor : show 3 language buttons
+end
+B -> S : GET /kk/projects/
+S --> B : kk/projects/index.html (<html lang="kk">)
+Visitor -> B : click "English" in language switcher
+B -> JS : click on a[data-lang="en"]
+JS -> LS : save "site-lang" = "en"
+B -> S : GET /en/projects/  (same page, other language)
+S --> B : en/projects/index.html (<html lang="en">)
+@enduml

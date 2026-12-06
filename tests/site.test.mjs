@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HtmlValidate } from 'html-validate';
 import { start } from '../scripts/serve.mjs';
+import { esc, safeUrl } from '../scripts/lib.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -129,10 +130,18 @@ test('T06 AC-06 no horizontal scroll at 320, 375, 768 and 1440 px; mobile menu o
   }
 });
 
+// Until the student adds a public email the form section is hidden (R-04); tests reveal it to exercise the logic.
+const openForm = async (p) => {
+  const hidden = await p.locator('section[aria-labelledby="form-title"][hidden]').count();
+  if (hidden && process.env.RELEASE) assert.fail('release build must show the contact form');
+  if (hidden) await p.evaluate(() => document.querySelector('section[aria-labelledby="form-title"]').removeAttribute('hidden'));
+};
+
 test('T07 AC-07 invalid contact form shows errors in the page language and focuses the first bad field', async () => {
   const p = await page();
   for (const l of LANGS) {
     await p.goto(`${BASE}/${l}/contact/`);
+    await openForm(p);
     await p.fill('#cf-email', 'not-an-email');
     await p.click('#contact-form button[type=submit]');
     const f = content[l].pages.contact.form;
@@ -149,6 +158,7 @@ test('T07 AC-07 invalid contact form shows errors in the page language and focus
 test('T08 AC-08 valid form makes no network request and builds a mailto link', async () => {
   const p = await page();
   await p.goto(`${BASE}/en/contact/`);
+  await openForm(p);
   const requests = [];
   p.on('request', (r) => requests.push(r.url()));
   await p.fill('#cf-name', 'Test Visitor');
@@ -282,4 +292,12 @@ test('T17 AC-14 deployed site uses HTTPS and redirects HTTP', { skip: !LIVE }, a
   await p.goto(httpUrl);
   assert.match(p.url(), /^https:\/\//);
   await p.close();
+});
+
+test('T18 NFR-05 unit: HTML escaping and URL allow-list reject unsafe content', () => {
+  assert.equal(esc('<img src=x onerror="a">'), '&lt;img src=x onerror=&quot;a&quot;&gt;');
+  assert.equal(safeUrl('https://github.com/AbdrakhmanYeskendir'), 'https://github.com/AbdrakhmanYeskendir');
+  for (const bad of ['javascript:alert(1)', 'http://example.com', 'https://x.com/"onmouseover=1', 'data:text/html,hi']) {
+    assert.throws(() => safeUrl(bad), /Unsafe/);
+  }
 });

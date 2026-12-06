@@ -1,0 +1,35 @@
+@startuml components
+title Component view: build time and run time
+package "Repository (GitHub)" {
+  [content/kk.json] as KK
+  [content/ru.json] as RU
+  [content/en.json] as EN
+  [scripts/build.mjs\n(static site generator)] as BUILD
+  [assets/style.css] as CSS
+  [assets/main.js] as JS
+  [public/.htaccess] as HT
+  [tests/site.test.mjs\n(Playwright + axe + html-validate)] as TEST
+  [scripts/serve.mjs\n(local test server)] as SERVE
+}
+node "dist/ (release artefact)" as DIST {
+  [index.html\nlanguage chooser] as ROOT
+  [kk|ru|en/<page>/index.html\n21 pages] as PAGES
+  [404.html, sitemap.xml, robots.txt] as META
+}
+node "InfinityFree hosting (htdocs/)" as HOST
+actor Visitor
+
+KK --> BUILD
+RU --> BUILD
+EN --> BUILD
+BUILD --> PAGES : renders layout + page templates
+BUILD --> ROOT
+BUILD --> META
+CSS --> DIST : copied
+JS --> DIST : copied
+HT --> DIST : copied
+SERVE --> DIST : serves for tests
+TEST --> SERVE : drives Chromium
+DIST --> HOST : upload (File Manager / FTP)
+Visitor --> HOST : HTTPS
+@enduml

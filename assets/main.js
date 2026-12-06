@@ -103,7 +103,7 @@
     var to = form.dataset.to;
     if (to) {
       var body = text + '\n\n— ' + name + ' <' + from + '>';
-      window.location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' +
+      window.location.href = 'mailto:' + to + '?subject=' +  // R-05: address stays unencoded (RFC 6068)
         encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(body);
     }
   });
