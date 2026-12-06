@@ -79,8 +79,12 @@
     err.textContent = good ? '' : form.dataset[rule.msg];
     return good;
   }
+  // D-02 fix: showing a new error on blur moved the button under the pointer, so the first
+  // click on "submit" was lost. Errors now appear on submit; afterwards they update while typing.
   rules.forEach(function (r) {
-    document.getElementById(r.id).addEventListener('blur', function () { check(r); });
+    document.getElementById(r.id).addEventListener('input', function () {
+      if (this.getAttribute('aria-invalid') === 'true') check(r);
+    });
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();

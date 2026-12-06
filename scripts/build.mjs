@@ -73,7 +73,7 @@ function layout(lang, page, body) {
       ? `<li><a href="${pagePath(l, page)}" lang="${l}" hreflang="${l}" aria-current="true" data-lang="${l}">${esc(name)}</a></li>`
       : `<li><a href="${pagePath(l, page)}" lang="${l}" hreflang="${l}" data-lang="${l}">${esc(name)}</a></li>`;
   }).join('');
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="${lang}">
   <head>
     <meta charset="utf-8">
@@ -220,7 +220,7 @@ function rootIndex() {
     (l) => `<li><a href="/${l}/" lang="${l}" hreflang="${l}" data-lang="${l}">${esc(content[l].langName)}</a></li>`
   ).join('');
   const titles = LANGS.map((l) => content[l].person.name).join(' · ');
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="kk">
   <head>
     <meta charset="utf-8">
@@ -247,7 +247,7 @@ function notFound() {
   const blocks = LANGS.map(
     (l) => `<section lang="${l}"><h2>${esc(content[l].notFound.title)}</h2><p>${esc(content[l].notFound.text)}</p><p><a href="/${l}/" hreflang="${l}">${esc(content[l].ui.backHome)}</a></p></section>`
   ).join('\n');
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="kk">
   <head>
     <meta charset="utf-8">
