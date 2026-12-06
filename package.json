@@ -9,7 +9,11 @@
     "build": "node scripts/build.mjs",
     "build:release": "node scripts/build.mjs --strict",
     "serve": "node scripts/serve.mjs",
-    "test": "node scripts/build.mjs && node tests/site.test.mjs",
-    "test:live": "node tests/site.test.mjs --base"
+    "test": "node scripts/build.mjs && node --test tests/site.test.mjs",
+    "test:live": "node --test tests/site.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "html-validate": "^9.4.1"
   }
 }

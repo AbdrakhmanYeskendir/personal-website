@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: T01 AC-13 every page of every language returns 200 and loads its CSS/JS/images
+ok 1 - T01 AC-13 every page of every language returns 200 and loads its CSS/JS/images
+  ---
+  duration_ms: 617.560584
+  type: 'test'
+  ...
+# Subtest: T02 AC-13 no broken internal links (crawl from every page)
+ok 2 - T02 AC-13 no broken internal links (crawl from every page)
+  ---
+  duration_ms: 744.01776
+  type: 'test'
+  ...
+# Subtest: T03 AC-02 language switch keeps the same page and sets <html lang>
+ok 3 - T03 AC-02 language switch keeps the same page and sets <html lang>
+  ---
+  duration_ms: 872.45706
+  type: 'test'
+  ...
+# Subtest: T04 AC-03 root page sends the visitor to the remembered or browser language
+ok 4 - T04 AC-03 root page sends the visitor to the remembered or browser language
+  ---
+  duration_ms: 316.268817
+  type: 'test'
+  ...
+# Subtest: T05 AC-01/AC-10 every page has a unique title, a description and exactly one h1
+ok 5 - T05 AC-01/AC-10 every page has a unique title, a description and exactly one h1
+  ---
+  duration_ms: 671.868521
+  type: 'test'
+  ...
+# Subtest: T06 AC-06 no horizontal scroll at 320, 375, 768 and 1440 px; mobile menu opens and closes
+ok 6 - T06 AC-06 no horizontal scroll at 320, 375, 768 and 1440 px; mobile menu opens and closes
+  ---
+  duration_ms: 1663.996316
+  type: 'test'
+  ...
+# Subtest: T07 AC-07 invalid contact form shows errors in the page language and focuses the first bad field
+not ok 7 - T07 AC-07 invalid contact form shows errors in the page language and focuses the first bad field
+  ---
+  duration_ms: 213.750798
+  type: 'test'
+  location: '/home/user/personal-website/tests/site.test.mjs:132:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + ''
+    - 'Атыңызды енгізіңіз (2–80 таңба).'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Атыңызды енгізіңіз (2–80 таңба).'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/personal-website/tests/site.test.mjs:139:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T08 AC-08 valid form makes no network request and builds a mailto link
+not ok 8 - T08 AC-08 valid form makes no network request and builds a mailto link
+  ---
+  duration_ms: 64.038448
+  type: 'test'
+  location: '/home/user/personal-website/tests/site.test.mjs:149:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.evaluate: TypeError: Cannot redefine property: location
+        at Object.defineProperty (<anonymous>)
+        at eval (eval at evaluate (:311:30), <anonymous>:1:40)
+        at UtilityScript.evaluate (<anonymous>:313:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.defineProperty (<anonymous>)
+    eval (eval at evaluate (:311:30), <anonymous>:1:40)
+    UtilityScript.evaluate (<anonymous>:313:16)
+    UtilityScript.<anonymous> (<anonymous>:1:44)
+    TestContext.<anonymous> (/home/user/personal-website/tests/site.test.mjs:154:11)
+  ...
+# Subtest: T09 AC-09 axe-core finds no serious or critical accessibility violations (all 21 pages)
+not ok 9 - T09 AC-09 axe-core finds no serious or critical accessibility violations (all 21 pages)
+  ---
+  duration_ms: 3303.826442
+  type: 'test'
+  location: '/home/user/personal-website/tests/site.test.mjs:165:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'kk/plans/: color-contrast(4)',
+    +   'ru/education/: color-contrast(8)',
+    +   'ru/learning/: color-contrast(8)',
+    +   'en/education/: color-contrast(8)',
+    +   'en/life/: color-contrast(9)',
+    +   'en/plans/: color-contrast(4)',
+    +   'en/contact/: color-contrast(12)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'kk/plans/: color-contrast(4)'
+    1: 'ru/education/: color-contrast(8)'
+    2: 'ru/learning/: color-contrast(8)'
+    3: 'en/education/: color-contrast(8)'
+    4: 'en/life/: color-contrast(9)'
+    5: 'en/plans/: color-contrast(4)'
+    6: 'en/contact/: color-contrast(12)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/personal-website/tests/site.test.mjs:175:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T10 AC-09 keyboard: skip link is first, focus is visible, images have alt
+ok 10 - T10 AC-09 keyboard: skip link is first, focus is visible, images have alt
+  ---
+  duration_ms: 685.765234
+  type: 'test'
+  ...
+# Subtest: T11 AC-05/NFR-05 external links are HTTPS and open safely in a new tab
+ok 11 - T11 AC-05/NFR-05 external links are HTTPS and open safely in a new tab
+  ---
+  duration_ms: 214.493754
+  type: 'test'
+  ...
+# Subtest: T12 NFR-08 all three languages have identical structure and no untranslated placeholders
+not ok 12 - T12 NFR-08 all three languages have identical structure and no untranslated placeholders
+  ---
+  duration_ms: 0.710075
+  type: 'test'
+  location: '/home/user/personal-website/tests/site.test.mjs:209:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '{"lang":"","langName":"","ogLocale":"","ui":{"skip":"","menu":"","nav":"","langLabel":"","footer":"","updated":"","privacyLink":"","external":"","backHome":""},"person":{"name":"","tagline":""},"nav":{"home":"","education":"","learning":"","projects":"","life":"","plans":"","contact":""},"pages":{"home":{"title":"","description":"","h1":"","intro":["","",""],"cardsTitle":"","cards":{"education":"","learning":"","projects":"","life":"","plans":"","contact":""}},"education":{"title":"","description":"","h1":"","items":[{"period":"","place":"","role":"","text":""},{"period":"","place":"","role":"","text":""}]},"learning":{"title":"","description":"","h1":"","lead":"","items":[{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""}]},"projects":{"title":"","description":"","h1":"","lead":"","codeLink":"","items":[{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""}]},"life":{"title":"","description":"","h1":"","hobbiesTitle":"","hobbies":["","",""],"achievementsTitle":"","achievements":["",""],"activitiesTitle":"","activities":[""]},"plans":{"title":"","description":"","h1":"","items":[{"when":"","text":""},{"when":"","text":""}]},"contact":{"title":"","description":"","h1":"","lead":"","linksTitle":"","links":[{"label":"","url":""}],"email":"","emailLabel":"","formTitle":"","form":{"name":"","email":"","message":"","submit":"","required":"","errName":"","errEmail":"","errMessage":"","errSummary":"","ok":"","subject":""},"privacyTitle":"","privacy":["","","",""]}},"notFound":{"title":"","text":""}}'
+    - '{"lang":"","langName":"","ogLocale":"","ui":{"skip":"","menu":"","nav":"","langLabel":"","footer":"","updated":"","privacyLink":"","external":"","backHome":""},"person":{"name":"","tagline":""},"nav":{"home":"","education":"","learning":"","projects":"","life":"","plans":"","contact":""},"pages":{"home":{"title":"","description":"","h1":"","intro":["","",""],"cardsTitle":"","cards":{"education":"","learning":"","projects":"","life":"","plans":"","contact":""}},"education":{"title":"","description":"","h1":"","items":[{"period":"","place":"","role":"","text":""},{"period":"","place":"","role":"","text":""}]},"learning":{"title":"","description":"","h1":"","lead":"","items":[{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""}]},"projects":{"title":"","description":"","h1":"","lead":"","codeLink":"","items":[{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""}]},"life":{"title":"","description":"","h1":"","hobbiesTitle":"","hobbies":["","",""],"achievementsTitle":"","achievements":["",""],"activitiesTitle":"","activities":[""]},"plans":{"title":"","description":"","h1":"","items":[{"when":"","text":""},{"when":"","text":""}]},"contact":{"title":"","description":"","h1":"","lead":"","linksTitle":"","links":[{"label":"","url":""}],"formTitle":"","form":{"name":"","email":"","message":"","submit":"","required":"","errName":"","errEmail":"","errMessage":"","errSummary":"","ok":"","subject":""},"privacyTitle":"","privacy":["","","",""],"email":"","emailLabel":""}},"notFound":{"title":"","text":""}}'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '{"lang":"","langName":"","ogLocale":"","ui":{"skip":"","menu":"","nav":"","langLabel":"","footer":"","updated":"","privacyLink":"","external":"","backHome":""},"person":{"name":"","tagline":""},"nav":{"home":"","education":"","learning":"","projects":"","life":"","plans":"","contact":""},"pages":{"home":{"title":"","description":"","h1":"","intro":["","",""],"cardsTitle":"","cards":{"education":"","learning":"","projects":"","life":"","plans":"","contact":""}},"education":{"title":"","description":"","h1":"","items":[{"period":"","place":"","role":"","text":""},{"period":"","place":"","role":"","text":""}]},"learning":{"title":"","description":"","h1":"","lead":"","items":[{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""}]},"projects":{"title":"","description":"","h1":"","lead":"","codeLink":"","items":[{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""}]},"life":{"title":"","description":"","h1":"","hobbiesTitle":"","hobbies":["","",""],"achievementsTitle":"","achievements":["",""],"activitiesTitle":"","activities":[""]},"plans":{"title":"","description":"","h1":"","items":[{"when":"","text":""},{"when":"","text":""}]},"contact":{"title":"","description":"","h1":"","lead":"","linksTitle":"","links":[{"label":"","url":""}],"formTitle":"","form":{"name":"","email":"","message":"","submit":"","required":"","errName":"","errEmail":"","errMessage":"","errSummary":"","ok":"","subject":""},"privacyTitle":"","privacy":["","","",""],"email":"","emailLabel":""}},"notFound":{"title":"","text":""}}'
+  actual: '{"lang":"","langName":"","ogLocale":"","ui":{"skip":"","menu":"","nav":"","langLabel":"","footer":"","updated":"","privacyLink":"","external":"","backHome":""},"person":{"name":"","tagline":""},"nav":{"home":"","education":"","learning":"","projects":"","life":"","plans":"","contact":""},"pages":{"home":{"title":"","description":"","h1":"","intro":["","",""],"cardsTitle":"","cards":{"education":"","learning":"","projects":"","life":"","plans":"","contact":""}},"education":{"title":"","description":"","h1":"","items":[{"period":"","place":"","role":"","text":""},{"period":"","place":"","role":"","text":""}]},"learning":{"title":"","description":"","h1":"","lead":"","items":[{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""},{"name":"","text":""}]},"projects":{"title":"","description":"","h1":"","lead":"","codeLink":"","items":[{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""},{"name":"","tech":"","text":"","url":""}]},"life":{"title":"","description":"","h1":"","hobbiesTitle":"","hobbies":["","",""],"achievementsTitle":"","achievements":["",""],"activitiesTitle":"","activities":[""]},"plans":{"title":"","description":"","h1":"","items":[{"when":"","text":""},{"when":"","text":""}]},"contact":{"title":"","description":"","h1":"","lead":"","linksTitle":"","links":[{"label":"","url":""}],"email":"","emailLabel":"","formTitle":"","form":{"name":"","email":"","message":"","submit":"","required":"","errName":"","errEmail":"","errMessage":"","errSummary":"","ok":"","subject":""},"privacyTitle":"","privacy":["","","",""]}},"notFound":{"title":"","text":""}}'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/personal-website/tests/site.test.mjs:211:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T13 AC-12 unknown URL shows the trilingual 404 page
+ok 13 - T13 AC-12 unknown URL shows the trilingual 404 page
+  ---
+  duration_ms: 64.804248
+  type: 'test'
+  ...
+# Subtest: T14 AC-11/NFR-04/NFR-06 no third-party requests, no cookies set by the site, page weight < 100 KB
+ok 14 - T14 AC-11/NFR-04/NFR-06 no third-party requests, no cookies set by the site, page weight < 100 KB
+  ---
+  duration_ms: 656.378262
+  type: 'test'
+  ...
+# Subtest: T15 NFR-02 generated HTML is valid (html-validate, recommended rules)
+not ok 15 - T15 NFR-02 generated HTML is valid (html-validate, recommended rules)
+  ---
+  duration_ms: 347.039241
+  type: 'test'
+  location: '/home/user/personal-website/tests/site.test.mjs:252:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'dist/404.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/contact/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/education/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/learning/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/life/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/plans/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/en/projects/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/contact/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/education/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/learning/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/life/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/plans/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/kk/projects/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/contact/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/education/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/learning/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/life/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/plans/index.html:1 doctype-style DOCTYPE should be uppercase',
+    +   'dist/ru/projects/index.html:1 doctype-style DOCTYPE should be uppercase'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'dist/404.html:1 doctype-style DOCTYPE should be uppercase'
+    1: 'dist/en/contact/index.html:1 doctype-style DOCTYPE should be uppercase'
+    2: 'dist/en/education/index.html:1 doctype-style DOCTYPE should be uppercase'
+    3: 'dist/en/index.html:1 doctype-style DOCTYPE should be uppercase'
+    4: 'dist/en/learning/index.html:1 doctype-style DOCTYPE should be uppercase'
+    5: 'dist/en/life/index.html:1 doctype-style DOCTYPE should be uppercase'
+    6: 'dist/en/plans/index.html:1 doctype-style DOCTYPE should be uppercase'
+    7: 'dist/en/projects/index.html:1 doctype-style DOCTYPE should be uppercase'
+    8: 'dist/index.html:1 doctype-style DOCTYPE should be uppercase'
+    9: 'dist/kk/contact/index.html:1 doctype-style DOCTYPE should be uppercase'
+    10: 'dist/kk/education/index.html:1 doctype-style DOCTYPE should be uppercase'
+    11: 'dist/kk/index.html:1 doctype-style DOCTYPE should be uppercase'
+    12: 'dist/kk/learning/index.html:1 doctype-style DOCTYPE should be uppercase'
+    13: 'dist/kk/life/index.html:1 doctype-style DOCTYPE should be uppercase'
+    14: 'dist/kk/plans/index.html:1 doctype-style DOCTYPE should be uppercase'
+    15: 'dist/kk/projects/index.html:1 doctype-style DOCTYPE should be uppercase'
+    16: 'dist/ru/contact/index.html:1 doctype-style DOCTYPE should be uppercase'
+    17: 'dist/ru/education/index.html:1 doctype-style DOCTYPE should be uppercase'
+    18: 'dist/ru/index.html:1 doctype-style DOCTYPE should be uppercase'
+    19: 'dist/ru/learning/index.html:1 doctype-style DOCTYPE should be uppercase'
+    20: 'dist/ru/life/index.html:1 doctype-style DOCTYPE should be uppercase'
+    21: 'dist/ru/plans/index.html:1 doctype-style DOCTYPE should be uppercase'
+    22: 'dist/ru/projects/index.html:1 doctype-style DOCTYPE should be uppercase'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/personal-website/tests/site.test.mjs:262:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T16 NFR-03 reduced-motion visitors see all content without animation
+ok 16 - T16 NFR-03 reduced-motion visitors see all content without animation
+  ---
+  duration_ms: 80.796051
+  type: 'test'
+  ...
+# Subtest: T17 AC-14 deployed site uses HTTPS and redirects HTTP
+ok 17 - T17 AC-14 deployed site uses HTTPS and redirects HTTP # SKIP
+  ---
+  duration_ms: 0.141341
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 11
+# fail 5
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 10854.079978
