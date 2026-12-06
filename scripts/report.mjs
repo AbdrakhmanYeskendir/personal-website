@@ -17,7 +17,13 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const SITE = process.env.SITE_URL || 'https://________ (fill after deployment)';
 const REPO = 'https://github.com/AbdrakhmanYeskendir/personal-website';
 const COMMIT = sh('git', ['rev-parse', '--short', 'HEAD']);
-const TAG = (() => { try { return sh('git', ['describe', '--tags', '--exact-match']); } catch { return 'v1.0.0 (to be tagged)'; } })();
+const TAG = (() => {
+  try { return sh('git', ['describe', '--tags', '--exact-match']); } catch { /* HEAD is after the release */ }
+  try {
+    const t = sh('git', ['describe', '--tags', '--abbrev=0']);
+    return `${t} (release commit ${sh('git', ['rev-list', '-n1', '--abbrev-commit', t])}; later commits change docs only)`;
+  } catch { return 'v1.0.0 (to be tagged)'; }
+})();
 const DATE = '06.12.2026';
 const live = 'local';
 const liveShot = (n, cap) => existsSync(join(ROOT, `docs/evidence/screenshots/live_${n}.png`)) ? img(`docs/evidence/screenshots/live_${n}.png`, cap) : '';
